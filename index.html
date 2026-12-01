@@ -1191,10 +1191,644 @@
     }
 
   </style>
+  
+/* STAGE 2 — COUNTRY GUIDES */
+
+.country-section {
+  background: #fffefa;
+  padding: 90px 6%;
+  border-top: 1px solid #deddd6;
+}
+
+.country-container {
+  max-width: 1440px;
+  margin: auto;
+}
+
+.country-intro {
+  max-width: 650px;
+  margin-bottom: 38px;
+}
+
+.country-intro p {
+  color: #777a83;
+  font-size: 14px;
+  line-height: 1.8;
+  margin-top: 17px;
+}
+
+.country-selector {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 30px;
+}
+
+.country-option {
+  background: #f6f4ee;
+  border: 1px solid #deddd6;
+  padding: 13px 17px;
+  color: #17191f;
+  font-size: 12px;
+  font-weight: 700;
+  transition: .2s;
+}
+
+.country-option:hover,
+.country-option.active {
+  background: #2449d8;
+  color: white;
+  border-color: #2449d8;
+}
+
+.country-profile {
+  background: #f6f4ee;
+  border: 1px solid #deddd6;
+  padding: 38px;
+  display: none;
+}
+
+.country-profile.active {
+  display: block;
+  animation: countryFade .3s ease;
+}
+
+@keyframes countryFade {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.country-profile-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 20px;
+  margin-bottom: 30px;
+}
+
+.country-profile h3 {
+  font-family: "Playfair Display", Georgia, serif;
+  font-size: clamp(32px, 5vw, 48px);
+  font-weight: 600;
+}
+
+.country-type {
+  color: #2449d8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+  text-transform: uppercase;
+  margin-top: 8px;
+}
+
+.country-flag {
+  font-size: 48px;
+}
+
+.country-facts {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 14px;
+}
+
+.country-fact {
+  background: #fffefa;
+  padding: 22px;
+  border: 1px solid #deddd6;
+}
+
+.country-fact small {
+  display: block;
+  color: #2449d8;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 10px;
+}
+
+.country-fact strong {
+  display: block;
+  font-size: 15px;
+  line-height: 1.5;
+}
+
+.country-fact p {
+  color: #777a83;
+  font-size: 12px;
+  line-height: 1.7;
+  margin-top: 8px;
+}
+
+.country-description {
+  color: #555963;
+  font-size: 14px;
+  line-height: 1.8;
+  margin: 25px 0;
+  max-width: 850px;
+}
+
+.country-links {
+  border-top: 1px solid #deddd6;
+  padding-top: 24px;
+}
+
+.country-links h4 {
+  font-size: 12px;
+  margin-bottom: 14px;
+}
+
+.country-links-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.country-links-list a {
+  background: #e8edff;
+  color: #2449d8;
+  padding: 11px 14px;
+  font-size: 11px;
+  font-weight: 700;
+}
+
+.country-links-list a:hover {
+  background: #2449d8;
+  color: white;
+}
+
+.country-note {
+  color: #777a83;
+  font-size: 11px;
+  line-height: 1.6;
+  margin-top: 20px;
+}
+
+@media (max-width: 650px) {
+  .country-section {
+    padding: 65px 6%;
+  }
+
+  .country-profile {
+    padding: 22px;
+  }
+
+  .country-profile-header {
+    align-items: center;
+  }
+
+  .country-flag {
+    font-size: 38px;
+  }
+
+  .country-facts {
+    grid-template-columns: 1fr;
+  }
+
+  .country-option {
+    flex-grow: 1;
+  }
+}
+
 
 </head>
 
 <body>
+  
+<!-- STAGE 2 — COUNTRY GUIDES -->
+
+<section class="country-section" id="countries">
+  <div class="country-container">
+
+    <div class="country-intro">
+      <div class="eyebrow">Explore the world</div>
+      <h2 style="font-family: 'Playfair Display', Georgia, serif;
+      font-size: clamp(38px, 5vw, 58px);">
+        Understand your country's politics.
+      </h2>
+      <p>
+        Every country has its own political system, institutions
+        and way of making decisions. Select a country to discover
+        how its political system works.
+      </p>
+    </div>
+
+    <div class="country-selector">
+      <button class="country-option active" data-country="portugal">🇵🇹 Portugal</button>
+      <button class="country-option" data-country="uk">🇬🇧 United Kingdom</button>
+      <button class="country-option" data-country="usa">🇺🇸 United States</button>
+      <button class="country-option" data-country="france">🇫🇷 France</button>
+      <button class="country-option" data-country="germany">🇩🇪 Germany</button>
+      <button class="country-option" data-country="spain">🇪🇸 Spain</button>
+      <button class="country-option" data-country="italy">🇮🇹 Italy</button>
+      <button class="country-option" data-country="ireland">🇮🇪 Ireland</button>
+    </div>
+
+    <div id="countryProfiles">
+
+      <article class="country-profile active" id="portugal">
+        <div class="country-profile-header">
+          <div>
+            <h3>Portugal</h3>
+            <div class="country-type">Semi-presidential republic</div>
+          </div>
+          <div class="country-flag">🇵🇹</div>
+        </div>
+
+        <div class="country-facts">
+          <div class="country-fact">
+            <small>Head of state</small>
+            <strong>President of the Republic</strong>
+            <p>Represents the state and has constitutional powers.</p>
+          </div>
+          <div class="country-fact">
+            <small>Head of government</small>
+            <strong>Prime Minister</strong>
+            <p>Leads the government and directs its political programme.</p>
+          </div>
+          <div class="country-fact">
+            <small>Parliament</small>
+            <strong>Assembly of the Republic</strong>
+            <p>A unicameral parliament responsible for legislation and scrutiny.</p>
+          </div>
+          <div class="country-fact">
+            <small>Political structure</small>
+            <strong>Unitary state</strong>
+            <p>Power is organised nationally, with autonomous regions in the Azores and Madeira.</p>
+          </div>
+        </div>
+
+        <p class="country-description">
+          Portugal is a democratic republic. The President is elected
+          directly by citizens, while the Prime Minister leads the
+          government. The government is politically accountable to
+          the Assembly of the Republic.
+        </p>
+
+        <div class="country-links">
+          <h4>Explore official sources</h4>
+          <div class="country-links-list">
+            <a href="https://www.parlamento.pt/" target="_blank" rel="noopener">Parliament ↗</a>
+            <a href="https://www.presidencia.pt/" target="_blank" rel="noopener">Presidency ↗</a>
+            <a href="https://www.portugal.gov.pt/" target="_blank" rel="noopener">Government ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="country-profile" id="uk">
+        <div class="country-profile-header">
+          <div>
+            <h3>United Kingdom</h3>
+            <div class="country-type">Constitutional monarchy · Parliamentary democracy</div>
+          </div>
+          <div class="country-flag">🇬🇧</div>
+        </div>
+
+        <div class="country-facts">
+          <div class="country-fact">
+            <small>Head of state</small>
+            <strong>The Monarch</strong>
+            <p>Performs constitutional and ceremonial functions.</p>
+          </div>
+          <div class="country-fact">
+            <small>Head of government</small>
+            <strong>Prime Minister</strong>
+            <p>Leads the government and normally commands the confidence of the House of Commons.</p>
+          </div>
+          <div class="country-fact">
+            <small>Parliament</small>
+            <strong>House of Commons and House of Lords</strong>
+            <p>A bicameral legislature.</p>
+          </div>
+          <div class="country-fact">
+            <small>Political structure</small>
+            <strong>Unitary state with devolution</strong>
+            <p>Scotland, Wales and Northern Ireland have devolved institutions.</p>
+          </div>
+        </div>
+
+        <p class="country-description">
+          The UK is a parliamentary democracy with a constitutional
+          monarch. Citizens elect Members of Parliament to the House
+          of Commons. The government is formed by the political party
+          or grouping able to command confidence in that House.
+        </p>
+
+        <div class="country-links">
+          <h4>Explore official sources</h4>
+          <div class="country-links-list">
+            <a href="https://www.parliament.uk/" target="_blank" rel="noopener">Parliament ↗</a>
+            <a href="https://www.gov.uk/" target="_blank" rel="noopener">Government ↗</a>
+            <a href="https://www.electoralcommission.org.uk/" target="_blank" rel="noopener">Electoral Commission ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="country-profile" id="usa">
+        <div class="country-profile-header">
+          <div>
+            <h3>United States</h3>
+            <div class="country-type">Federal presidential republic</div>
+          </div>
+          <div class="country-flag">🇺🇸</div>
+        </div>
+
+        <div class="country-facts">
+          <div class="country-fact">
+            <small>Head of state</small>
+            <strong>President</strong>
+            <p>Also serves as head of the executive branch.</p>
+          </div>
+          <div class="country-fact">
+            <small>Head of government</small>
+            <strong>President</strong>
+            <p>Leads the federal executive and administration.</p>
+          </div>
+          <div class="country-fact">
+            <small>Congress</small>
+            <strong>House of Representatives and Senate</strong>
+            <p>A bicameral legislature.</p>
+          </div>
+          <div class="country-fact">
+            <small>Political structure</small>
+            <strong>Federal system</strong>
+            <p>Constitutional powers are divided between federal and state governments.</p>
+          </div>
+        </div>
+
+        <p class="country-description">
+          The United States has a presidential system based on
+          separation of powers. The President leads the executive
+          branch, Congress makes federal laws, and the judiciary
+          interprets the law. States also have their own governments.
+        </p>
+
+        <div class="country-links">
+          <h4>Explore official sources</h4>
+          <div class="country-links-list">
+            <a href="https://www.congress.gov/" target="_blank" rel="noopener">Congress ↗</a>
+            <a href="https://www.usa.gov/" target="_blank" rel="noopener">USA.gov ↗</a>
+            <a href="https://www.whitehouse.gov/" target="_blank" rel="noopener">White House ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="country-profile" id="france">
+        <div class="country-profile-header">
+          <div>
+            <h3>France</h3>
+            <div class="country-type">Semi-presidential republic</div>
+          </div>
+          <div class="country-flag">🇫🇷</div>
+        </div>
+
+        <div class="country-facts">
+          <div class="country-fact">
+            <small>Head of state</small>
+            <strong>President of the Republic</strong>
+            <p>Directly elected and holds important constitutional powers.</p>
+          </div>
+          <div class="country-fact">
+            <small>Head of government</small>
+            <strong>Prime Minister</strong>
+            <p>Leads the government and is responsible for its work.</p>
+          </div>
+          <div class="country-fact">
+            <small>Parliament</small>
+            <strong>National Assembly and Senate</strong>
+            <p>A bicameral legislature.</p>
+          </div>
+          <div class="country-fact">
+            <small>Political structure</small>
+            <strong>Unitary republic</strong>
+            <p>National government with territorial and local authorities.</p>
+          </div>
+        </div>
+
+        <p class="country-description">
+          France's Fifth Republic combines a directly elected
+          President with a Prime Minister and government. Parliament
+          consists of the National Assembly and Senate. The balance
+          of political power can depend on parliamentary majorities.
+        </p>
+
+        <div class="country-links">
+          <h4>Explore official sources</h4>
+          <div class="country-links-list">
+            <a href="https://www.assemblee-nationale.fr/" target="_blank" rel="noopener">National Assembly ↗</a>
+            <a href="https://www.senat.fr/" target="_blank" rel="noopener">Senate ↗</a>
+            <a href="https://www.elysee.fr/" target="_blank" rel="noopener">Presidency ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="country-profile" id="germany">
+        <div class="country-profile-header">
+          <div>
+            <h3>Germany</h3>
+            <div class="country-type">Federal parliamentary republic</div>
+          </div>
+          <div class="country-flag">🇩🇪</div>
+        </div>
+
+        <div class="country-facts">
+          <div class="country-fact">
+            <small>Head of state</small>
+            <strong>Federal President</strong>
+            <p>Performs primarily representative and constitutional functions.</p>
+          </div>
+          <div class="country-fact">
+            <small>Head of government</small>
+            <strong>Federal Chancellor</strong>
+            <p>Leads the federal government.</p>
+          </div>
+          <div class="country-fact">
+            <small>Federal legislature</small>
+            <strong>Bundestag and Bundesrat</strong>
+            <p>The Bundestag is elected nationally; the Bundesrat represents the federal states.</p>
+          </div>
+          <div class="country-fact">
+            <small>Political structure</small>
+            <strong>Federal system</strong>
+            <p>Sixteen federal states, known as Länder, have their own institutions.</p>
+          </div>
+        </div>
+
+        <p class="country-description">
+          Germany is a parliamentary democracy. The Bundestag elects
+          the Chancellor, while the Bundesrat represents the sixteen
+          Länder in federal legislation. The system combines national
+          government with strong federal-state participation.
+        </p>
+
+        <div class="country-links">
+          <h4>Explore official sources</h4>
+          <div class="country-links-list">
+            <a href="https://www.bundestag.de/" target="_blank" rel="noopener">Bundestag ↗</a>
+            <a href="https://www.bundesrat.de/" target="_blank" rel="noopener">Bundesrat ↗</a>
+            <a href="https://www.bundesregierung.de/" target="_blank" rel="noopener">Federal Government ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="country-profile" id="spain">
+        <div class="country-profile-header">
+          <div>
+            <h3>Spain</h3>
+            <div class="country-type">Parliamentary constitutional monarchy</div>
+          </div>
+          <div class="country-flag">🇪🇸</div>
+        </div>
+
+        <div class="country-facts">
+          <div class="country-fact">
+            <small>Head of state</small>
+            <strong>The King</strong>
+            <p>Performs constitutional and representative functions.</p>
+          </div>
+          <div class="country-fact">
+            <small>Head of government</small>
+            <strong>President of the Government</strong>
+            <p>Commonly referred to as the Prime Minister, leads the government.</p>
+          </div>
+          <div class="country-fact">
+            <small>Parliament</small>
+            <strong>Cortes Generales</strong>
+            <p>Comprises the Congress of Deputies and the Senate.</p>
+          </div>
+          <div class="country-fact">
+            <small>Political structure</small>
+            <strong>Decentralised state</strong>
+            <p>Seventeen autonomous communities have devolved powers.</p>
+          </div>
+        </div>
+
+        <p class="country-description">
+          Spain is a parliamentary monarchy. The government is led
+          by the President of the Government and is accountable to
+          the Congress of Deputies. The country also has autonomous
+          communities with their own institutions and responsibilities.
+        </p>
+
+        <div class="country-links">
+          <h4>Explore official sources</h4>
+          <div class="country-links-list">
+            <a href="https://www.congreso.es/" target="_blank" rel="noopener">Congress of Deputies ↗</a>
+            <a href="https://www.senado.es/" target="_blank" rel="noopener">Senate ↗</a>
+            <a href="https://www.lamoncloa.gob.es/" target="_blank" rel="noopener">Government ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="country-profile" id="italy">
+        <div class="country-profile-header">
+          <div>
+            <h3>Italy</h3>
+            <div class="country-type">Parliamentary republic</div>
+          </div>
+          <div class="country-flag">🇮🇹</div>
+        </div>
+
+        <div class="country-facts">
+          <div class="country-fact">
+            <small>Head of state</small>
+            <strong>President of the Republic</strong>
+            <p>Has constitutional and representative responsibilities.</p>
+          </div>
+          <div class="country-fact">
+            <small>Head of government</small>
+            <strong>President of the Council of Ministers</strong>
+            <p>Commonly called the Prime Minister, leads the government.</p>
+          </div>
+          <div class="country-fact">
+            <small>Parliament</small>
+            <strong>Chamber of Deputies and Senate</strong>
+            <p>Both chambers have broadly equal legislative powers.</p>
+          </div>
+          <div class="country-fact">
+            <small>Political structure</small>
+            <strong>Regionalised unitary state</strong>
+            <p>Regions exercise powers under the Constitution.</p>
+          </div>
+        </div>
+
+        <p class="country-description">
+          Italy is a parliamentary republic. The government must
+          maintain the confidence of both chambers of Parliament.
+          The President of the Republic is the head of state,
+          while the Prime Minister leads the government.
+        </p>
+
+        <div class="country-links">
+          <h4>Explore official sources</h4>
+          <div class="country-links-list">
+            <a href="https://www.camera.it/" target="_blank" rel="noopener">Chamber of Deputies ↗</a>
+            <a href="https://www.senato.it/" target="_blank" rel="noopener">Senate ↗</a>
+            <a href="https://www.governo.it/" target="_blank" rel="noopener">Government ↗</a>
+          </div>
+        </div>
+      </article>
+
+      <article class="country-profile" id="ireland">
+        <div class="country-profile-header">
+          <div>
+            <h3>Ireland</h3>
+            <div class="country-type">Parliamentary republic</div>
+          </div>
+          <div class="country-flag">🇮🇪</div>
+        </div>
+
+        <div class="country-facts">
+          <div class="country-fact">
+            <small>Head of state</small>
+            <strong>President of Ireland</strong>
+            <p>Performs constitutional and representative functions.</p>
+          </div>
+          <div class="country-fact">
+            <small>Head of government</small>
+            <strong>Taoiseach</strong>
+            <p>Leads the government and directs its work.</p>
+          </div>
+          <div class="country-fact">
+            <small>Parliament</small>
+            <strong>Oireachtas</strong>
+            <p>Consists of the President, Dáil Éireann and Seanad Éireann.</p>
+          </div>
+          <div class="country-fact">
+            <small>Political structure</small>
+            <strong>Unitary state</strong>
+            <p>National government and legislature exercise central state powers.</p>
+          </div>
+        </div>
+
+        <p class="country-description">
+          Ireland is a parliamentary republic. The Taoiseach leads
+          the government and is nominated through the Dáil. The
+          Oireachtas is the national parliament, with two houses:
+          Dáil Éireann and Seanad Éireann.
+        </p>
+
+        <div class="country-links">
+          <h4>Explore official sources</h4>
+          <div class="country-links-list">
+            <a href="https://www.oireachtas.ie/" target="_blank" rel="noopener">Parliament ↗</a>
+            <a href="https://www.gov.ie/" target="_blank" rel="noopener">Government ↗</a>
+            <a href="https://president.ie/" target="_blank" rel="noopener">Presidency ↗</a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="country-note">
+      Educational overview. Political structures are explained in
+      simplified terms; consult the official institutional websites
+      for constitutional details and current information.
+    </p>
+
+  </div>
+</section>
+
 
   <div class="announcement">
 
@@ -1635,6 +2269,34 @@
   </footer>
 
   <script>
+  
+// STAGE 2 — INTERACTIVE COUNTRY SELECTOR
+
+const countryButtons = document.querySelectorAll(".country-option");
+const countryProfiles = document.querySelectorAll(".country-profile");
+
+countryButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const selectedCountry = button.dataset.country;
+
+    countryButtons.forEach(item => {
+      item.classList.remove("active");
+    });
+
+    countryProfiles.forEach(profile => {
+      profile.classList.remove("active");
+    });
+
+    button.classList.add("active");
+
+    const selectedProfile = document.getElementById(selectedCountry);
+
+    if (selectedProfile) {
+      selectedProfile.classList.add("active");
+    }
+  });
+});
+
 
     const menuButton = document.getElementById("menuButton");
 
