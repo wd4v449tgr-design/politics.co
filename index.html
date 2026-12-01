@@ -1,2359 +1,2452 @@
 
-
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-  <meta charset="UTF-8">
-
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
-  <meta name="theme-color" content="#f6f4ee">
-
-  <meta name="description" content="Politics.co — Don't just scroll. Understand. Political education for a new generation.">
-
-  <title>POLITICS.CO — Don't just scroll. Understand.</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
-
-  <style>
-
-    :root {
-
-      --cream: #f6f4ee;
-
-      --white: #fffefa;
-
-      --blue: #2449d8;
-
-      --blue-dark: #1938b5;
-
-      --ink: #17191f;
-
-      --muted: #777a83;
-
-      --line: #deddd6;
-
-      --soft-blue: #e8edff;
-
-      --serif: "Playfair Display", Georgia, serif;
-
-      --sans: "DM Sans", Arial, sans-serif;
-
-    }
-
-    * {
-
-      box-sizing: border-box;
-
-      margin: 0;
-
-      padding: 0;
-
-    }
-
-    html {
-
-      scroll-behavior: smooth;
-
-    }
-
-    body {
-
-      background: var(--cream);
-
-      color: var(--ink);
-
-      font-family: var(--sans);
-
-      -webkit-font-smoothing: antialiased;
-
-    }
-
-    a {
-
-      color: inherit;
-
-      text-decoration: none;
-
-    }
-
-    button, input {
-
-      font: inherit;
-
-    }
-
-    button {
-
-      cursor: pointer;
-
-    }
-
-    .announcement {
-
-      background: var(--blue);
-
-      color: white;
-
-      text-align: center;
-
-      padding: 10px 16px;
-
-      font-size: 11px;
-
-      font-weight: 700;
-
-      letter-spacing: 1.5px;
-
-      text-transform: uppercase;
-
-    }
-
-    header {
-
-      max-width: 1440px;
-
-      margin: auto;
-
-      padding: 24px 6%;
-
-      display: flex;
-
-      align-items: center;
-
-      justify-content: space-between;
-
-      border-bottom: 1px solid var(--line);
-
-      position: relative;
-
-      z-index: 10;
-
-    }
-
-    .logo {
-
-      font-size: 25px;
-
-      font-weight: 800;
-
-      letter-spacing: -1.7px;
-
-    }
-
-    .logo span {
-
-      color: var(--blue);
-
-    }
-
-    .desktop-nav {
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 30px;
-
-    }
-
-    .desktop-nav a {
-
-      font-size: 12px;
-
-      font-weight: 700;
-
-      transition: color .2s;
-
-    }
-
-    .desktop-nav a:hover {
-
-      color: var(--blue);
-
-    }
-
-    .header-actions {
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 16px;
-
-    }
-
-    .search-button {
-
-      border: 0;
-
-      background: transparent;
-
-      color: var(--ink);
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 7px;
-
-      font-size: 12px;
-
-      font-weight: 700;
-
-    }
-
-    .search-button svg {
-
-      width: 17px;
-
-      height: 17px;
-
-    }
-
-    .menu-button {
-
-      display: none;
-
-      border: 0;
-
-      background: transparent;
-
-      font-size: 25px;
-
-      color: var(--ink);
-
-    }
-
-    .search-panel {
-
-      display: none;
-
-      max-width: 1440px;
-
-      margin: auto;
-
-      padding: 16px 6%;
-
-      border-bottom: 1px solid var(--line);
-
-    }
-
-    .search-panel.active {
-
-      display: block;
-
-    }
-
-    .search-panel input {
-
-      width: 100%;
-
-      padding: 15px 17px;
-
-      border: 1px solid var(--line);
-
-      background: var(--white);
-
-      outline: none;
-
-      font-size: 14px;
-
-    }
-
-    .hero {
-
-      max-width: 1440px;
-
-      margin: auto;
-
-      padding: 88px 6% 75px;
-
-      display: grid;
-
-      grid-template-columns: 1.05fr .95fr;
-
-      gap: 55px;
-
-      align-items: center;
-
-    }
-
-    .eyebrow {
-
-      display: flex;
-
-      align-items: center;
-
-      gap: 10px;
-
-      color: var(--blue);
-
-      font-size: 11px;
-
-      font-weight: 800;
-
-      letter-spacing: 2px;
-
-      text-transform: uppercase;
-
-      margin-bottom: 25px;
-
-    }
-
-    .eyebrow::before {
-
-      content: "";
-
-      width: 27px;
-
-      height: 2px;
-
-      background: var(--blue);
-
-    }
-
-    h1 {
-
-      font-family: var(--serif);
-
-      font-size: clamp(54px, 7.3vw, 100px);
-
-      line-height: .99;
-
-      letter-spacing: -4px;
-
-      font-weight: 600;
-
-      max-width: 700px;
-
-    }
-
-    h1 em {
-
-      color: var(--blue);
-
-      font-weight: 500;
-
-    }
-
-    .hero-description {
-
-      color: #555963;
-
-      font-size: 16px;
-
-      line-height: 1.8;
-
-      max-width: 440px;
-
-      margin-top: 27px;
-
-    }
-
-    .hero-buttons {
-
-      display: flex;
-
-      flex-wrap: wrap;
-
-      align-items: center;
-
-      gap: 13px;
-
-      margin-top: 32px;
-
-    }
-
-    .primary-button {
-
-      display: inline-flex;
-
-      align-items: center;
-
-      justify-content: center;
-
-      gap: 12px;
-
-      background: var(--blue);
-
-      color: white;
-
-      padding: 16px 23px;
-
-      font-size: 12px;
-
-      font-weight: 800;
-
-      transition: background .2s, transform .2s;
-
-    }
-
-    .primary-button:hover {
-
-      background: var(--blue-dark);
-
-      transform: translateY(-2px);
-
-    }
-
-    .text-button {
-
-      padding: 15px 10px;
-
-      font-size: 12px;
-
-      font-weight: 800;
-
-      border-bottom: 1px solid var(--ink);
-
-    }
-
-    .hero-art {
-
-      min-height: 450px;
-
-      background: var(--blue);
-
-      position: relative;
-
-      overflow: hidden;
-
-      display: flex;
-
-      align-items: center;
-
-      justify-content: center;
-
-      color: white;
-
-    }
-
-    .hero-art::before {
-
-      content: "";
-
-      position: absolute;
-
-      width: 380px;
-
-      height: 380px;
-
-      border: 1px solid rgba(255,255,255,.25);
-
-      border-radius: 50%;
-
-      left: 50%;
-
-      top: 50%;
-
-      transform: translate(-50%, -50%);
-
-    }
-
-    .hero-art::after {
-
-      content: "";
-
-      position: absolute;
-
-      width: 275px;
-
-      height: 275px;
-
-      border: 1px solid rgba(255,255,255,.3);
-
-      border-radius: 50%;
-
-      left: 50%;
-
-      top: 50%;
-
-      transform: translate(-50%, -50%);
-
-    }
-
-    .art-word {
-
-      font-family: var(--serif);
-
-      font-size: clamp(100px, 15vw, 190px);
-
-      line-height: 1;
-
-      font-weight: 700;
-
-      letter-spacing: -12px;
-
-      position: relative;
-
-      z-index: 1;
-
-    }
-
-    .art-label {
-
-      position: absolute;
-
-      z-index: 2;
-
-      background: var(--cream);
-
-      color: var(--ink);
-
-      padding: 12px 15px;
-
-      font-size: 10px;
-
-      font-weight: 800;
-
-      letter-spacing: 1.4px;
-
-      text-transform: uppercase;
-
-    }
-
-    .art-label.top {
-
-      top: 30px;
-
-      left: 30px;
-
-    }
-
-    .art-label.bottom {
-
-      bottom: 30px;
-
-      right: 30px;
-
-    }
-
-    .hero-art .star {
-
-      position: absolute;
-
-      font-size: 30px;
-
-      color: #dce4ff;
-
-    }
-
-    .star.one {
-
-      top: 22%;
-
-      right: 20%;
-
-    }
-
-    .star.two {
-
-      bottom: 20%;
-
-      left: 18%;
-
-      font-size: 19px;
-
-    }
-
-    .ticker {
-
-      background: var(--ink);
-
-      color: white;
-
-      padding: 17px 6%;
-
-      display: flex;
-
-      justify-content: center;
-
-      align-items: center;
-
-      gap: 25px;
-
-      flex-wrap: wrap;
-
-      font-size: 10px;
-
-      font-weight: 800;
-
-      letter-spacing: 1.7px;
-
-      text-transform: uppercase;
-
-    }
-
-    .ticker span {
-
-      color: #aab9ff;
-
-    }
-
-    .section {
-
-      max-width: 1440px;
-
-      margin: auto;
-
-      padding: 90px 6%;
-
-    }
-
-    .section-heading {
-
-      display: flex;
-
-      justify-content: space-between;
-
-      align-items: end;
-
-      gap: 20px;
-
-      margin-bottom: 38px;
-
-    }
-
-    .section-heading h2 {
-
-      font-family: var(--serif);
-
-      font-size: clamp(36px, 5vw, 57px);
-
-      line-height: 1.08;
-
-      letter-spacing: -1.5px;
-
-      font-weight: 600;
-
-    }
-
-    .section-heading p {
-
-      max-width: 330px;
-
-      color: var(--muted);
-
-      font-size: 13px;
-
-      line-height: 1.7;
-
-    }
-
-    .feature-grid {
-
-      display: grid;
-
-      grid-template-columns: repeat(3, 1fr);
-
-      gap: 17px;
-
-    }
-
-    .feature-card {
-
-      background: var(--white);
-
-      border: 1px solid var(--line);
-
-      padding: 30px;
-
-      min-height: 265px;
-
-      display: flex;
-
-      flex-direction: column;
-
-      justify-content: space-between;
-
-      transition: transform .2s, border-color .2s;
-
-    }
-
-    .feature-card:hover {
-
-      transform: translateY(-4px);
-
-      border-color: var(--blue);
-
-    }
-
-    .feature-number {
-
-      color: var(--blue);
-
-      font-size: 11px;
-
-      font-weight: 800;
-
-      letter-spacing: 1px;
-
-    }
-
-    .feature-icon {
-
-      font-size: 30px;
-
-      margin: 18px 0;
-
-    }
-
-    .feature-card h3 {
-
-      font-family: var(--serif);
-
-      font-size: 26px;
-
-      font-weight: 600;
-
-      margin-bottom: 10px;
-
-    }
-
-    .feature-card p {
-
-      color: var(--muted);
-
-      font-size: 13px;
-
-      line-height: 1.7;
-
-    }
-
-    .feature-card .coming {
-
-      color: var(--blue);
-
-      font-size: 10px;
-
-      font-weight: 800;
-
-      letter-spacing: 1.4px;
-
-      text-transform: uppercase;
-
-      margin-top: 23px;
-
-    }
-
-    .mission {
-
-      background: var(--soft-blue);
-
-      padding: 85px 6%;
-
-    }
-
-    .mission-inner {
-
-      max-width: 1000px;
-
-      margin: auto;
-
-      text-align: center;
-
-    }
-
-    .mission .eyebrow {
-
-      justify-content: center;
-
-    }
-
-    .mission h2 {
-
-      font-family: var(--serif);
-
-      font-size: clamp(37px, 6vw, 68px);
-
-      line-height: 1.13;
-
-      font-weight: 600;
-
-      letter-spacing: -2px;
-
-    }
-
-    .mission h2 em {
-
-      color: var(--blue);
-
-    }
-
-    .mission p {
-
-      max-width: 600px;
-
-      margin: 24px auto 0;
-
-      color: #555963;
-
-      font-size: 15px;
-
-      line-height: 1.8;
-
-    }
-
-    .principles {
-
-      display: grid;
-
-      grid-template-columns: repeat(3, 1fr);
-
-      gap: 30px;
-
-      margin-top: 60px;
-
-      text-align: left;
-
-    }
-
-    .principle {
-
-      border-top: 1px solid rgba(36,73,216,.3);
-
-      padding-top: 18px;
-
-    }
-
-    .principle h3 {
-
-      font-size: 14px;
-
-      margin-bottom: 9px;
-
-    }
-
-    .principle p {
-
-      font-size: 12px;
-
-      margin: 0;
-
-      line-height: 1.7;
-
-    }
-
-    .closing {
-
-      max-width: 1440px;
-
-      margin: auto;
-
-      padding: 90px 6%;
-
-      display: flex;
-
-      align-items: center;
-
-      justify-content: space-between;
-
-      gap: 30px;
-
-    }
-
-    .closing h2 {
-
-      font-family: var(--serif);
-
-      font-size: clamp(38px, 5vw, 58px);
-
-      line-height: 1.1;
-
-      max-width: 600px;
-
-      font-weight: 600;
-
-    }
-
-    .closing h2 span {
-
-      color: var(--blue);
-
-    }
-
-    footer {
-
-      background: var(--ink);
-
-      color: white;
-
-      padding: 45px 6%;
-
-    }
-
-    .footer-inner {
-
-      max-width: 1440px;
-
-      margin: auto;
-
-      display: flex;
-
-      align-items: center;
-
-      justify-content: space-between;
-
-      gap: 25px;
-
-      flex-wrap: wrap;
-
-    }
-
-    .footer-logo {
-
-      font-size: 22px;
-
-      font-weight: 800;
-
-      letter-spacing: -1px;
-
-    }
-
-    .footer-logo span {
-
-      color: #91a5ff;
-
-    }
-
-    .footer-tagline {
-
-      color: #b7b9c1;
-
-      font-size: 11px;
-
-      margin-top: 8px;
-
-    }
-
-    .footer-links {
-
-      display: flex;
-
-      gap: 22px;
-
-      flex-wrap: wrap;
-
-    }
-
-    .footer-links a {
-
-      color: #d3d4d9;
-
-      font-size: 11px;
-
-    }
-
-    .footer-bottom {
-
-      max-width: 1440px;
-
-      margin: 35px auto 0;
-
-      padding-top: 20px;
-
-      border-top: 1px solid #393b43;
-
-      color: #9c9ea7;
-
-      font-size: 10px;
-
-    }
-
-    @media (max-width: 850px) {
-
-      .desktop-nav {
-
-        gap: 15px;
-
-      }
-
-      .desktop-nav a {
-
-        font-size: 11px;
-
-      }
-
-      .hero {
-
-        gap: 30px;
-
-      }
-
-      .hero-art {
-
-        min-height: 360px;
-
-      }
-
-      .feature-card {
-
-        padding: 22px;
-
-      }
-
-    }
-
-    @media (max-width: 650px) {
-
-      header {
-
-        padding: 19px 6%;
-
-      }
-
-      .logo {
-
-        font-size: 23px;
-
-      }
-
-      .desktop-nav {
-
-        display: none;
-
-        position: absolute;
-
-        top: 100%;
-
-        left: 0;
-
-        right: 0;
-
-        background: var(--cream);
-
-        padding: 22px 6%;
-
-        border-bottom: 1px solid var(--line);
-
-        flex-direction: column;
-
-        align-items: flex-start;
-
-        gap: 22px;
-
-      }
-
-      .desktop-nav.open {
-
-        display: flex;
-
-      }
-
-      .menu-button {
-
-        display: block;
-
-      }
-
-      .search-button span {
-
-        display: none;
-
-      }
-
-      .hero {
-
-        grid-template-columns: 1fr;
-
-        padding-top: 62px;
-
-        gap: 42px;
-
-      }
-
-      h1 {
-
-        font-size: clamp(57px, 15vw, 82px);
-
-        letter-spacing: -3px;
-
-      }
-
-      .hero-description {
-
-        font-size: 14px;
-
-      }
-
-      .hero-art {
-
-        min-height: 310px;
-
-      }
-
-      .hero-art::before {
-
-        width: 290px;
-
-        height: 290px;
-
-      }
-
-      .hero-art::after {
-
-        width: 210px;
-
-        height: 210px;
-
-      }
-
-      .art-word {
-
-        font-size: 130px;
-
-      }
-
-      .ticker {
-
-        gap: 12px;
-
-        font-size: 9px;
-
-      }
-
-      .section {
-
-        padding: 68px 6%;
-
-      }
-
-      .section-heading {
-
-        display: block;
-
-      }
-
-      .section-heading p {
-
-        margin-top: 15px;
-
-      }
-
-      .feature-grid {
-
-        grid-template-columns: 1fr;
-
-      }
-
-      .feature-card {
-
-        min-height: 230px;
-
-      }
-
-      .mission {
-
-        padding: 70px 6%;
-
-      }
-
-      .principles {
-
-        grid-template-columns: 1fr;
-
-        gap: 25px;
-
-        margin-top: 42px;
-
-      }
-
-      .closing {
-
-        padding: 70px 6%;
-
-        display: block;
-
-      }
-
-      .closing .primary-button {
-
-        margin-top: 25px;
-
-      }
-
-      .footer-inner {
-
-        align-items: flex-start;
-
-        flex-direction: column;
-
-      }
-
-    }
-
-  </style>
-  
-/* STAGE 2 — COUNTRY GUIDES */
-
-.country-section {
-  background: #fffefa;
-  padding: 90px 6%;
-  border-top: 1px solid #deddd6;
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#f6f4ee">
+<meta name="description" content="Politics.co — Don't just scroll. Understand.">
+<title>Politics.co — Don't just scroll. Understand.</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root {
+  --cream: #f6f4ee;
+  --white: #fffefa;
+  --blue: #2449d8;
+  --blue-dark: #1936a5;
+  --ink: #17191f;
+  --muted: #777a83;
+  --line: #deddd6;
+  --pale-blue: #e8edff;
+  --serif: "Playfair Display", Georgia, serif;
+  --sans: "DM Sans", Arial, sans-serif;
 }
 
-.country-container {
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--cream);
+  color: var(--ink);
+  font-family: var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+button, input, select {
+  font: inherit;
+}
+
+button, a {
+  -webkit-tap-highlight-color: transparent;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  cursor: pointer;
+}
+
+.site-shell {
+  width: 100%;
+  overflow: hidden;
+}
+
+.container {
+  width: min(1440px, 88%);
+  margin: 0 auto;
+}
+
+/* ANNOUNCEMENT BAR */
+
+.announcement {
+  background: var(--blue);
+  color: white;
+  padding: 10px 6%;
+  text-align: center;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1.8px;
+  text-transform: uppercase;
+}
+
+/* HEADER */
+
+.site-header {
+  background: var(--cream);
+  border-bottom: 1px solid var(--line);
+  position: relative;
+  z-index: 20;
+}
+
+.header-inner {
+  width: 88%;
+  max-width: 1440px;
+  min-height: 82px;
+  margin: auto;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 25px;
+}
+
+.logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1.8px;
+  white-space: nowrap;
+}
+
+.logo span {
+  color: var(--blue);
+}
+
+.main-nav {
+  display: flex;
+  align-items: center;
+  gap: 27px;
+}
+
+.main-nav a {
+  color: #555963;
+  font-size: 11px;
+  font-weight: 700;
+  transition: color .2s ease;
+}
+
+.main-nav a:hover {
+  color: var(--blue);
+}
+
+.header-cta {
+  background: var(--blue);
+  color: white;
+  padding: 12px 19px;
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: .5px;
+  border: none;
+  transition: background .2s ease;
+}
+
+.header-cta:hover {
+  background: var(--blue-dark);
+}
+
+/* HERO */
+
+.hero {
+  padding: 83px 0 75px;
+  border-bottom: 1px solid var(--line);
+}
+
+.hero-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 65px;
+  align-items: center;
+}
+
+.eyebrow {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+
+.eyebrow::before {
+  content: "";
+  width: 25px;
+  height: 2px;
+  background: var(--blue);
+}
+
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(55px, 7.5vw, 105px);
+  line-height: .99;
+  font-weight: 600;
+  letter-spacing: -4px;
+  margin: 27px 0;
+  max-width: 800px;
+}
+
+.hero h1 em {
+  color: var(--blue);
+  font-weight: 500;
+}
+
+.hero-description {
+  max-width: 490px;
+  color: var(--muted);
+  font-size: 15px;
+  line-height: 1.9;
+}
+
+.hero-actions {
+  display: flex;
+  align-items: center;
+  gap: 24px;
+  margin-top: 32px;
+  flex-wrap: wrap;
+}
+
+.primary-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 15px;
+  padding: 16px 23px;
+  background: var(--blue);
+  color: white;
+  border: 1px solid var(--blue);
+  font-size: 11px;
+  font-weight: 800;
+  transition: .2s ease;
+}
+
+.primary-button:hover {
+  background: var(--blue-dark);
+  transform: translateY(-2px);
+}
+
+.secondary-link {
+  color: var(--ink);
+  font-size: 11px;
+  font-weight: 800;
+  border-bottom: 1px solid var(--ink);
+  padding-bottom: 5px;
+}
+
+/* HERO EDITORIAL PANEL */
+
+.hero-panel {
+  background: var(--blue);
+  color: white;
+  min-height: 410px;
+  padding: 34px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  position: relative;
+  overflow: hidden;
+}
+
+.hero-panel::before {
+  content: "POLITICS";
+  position: absolute;
+  font-family: var(--serif);
+  font-size: clamp(65px, 9vw, 115px);
+  font-weight: 700;
+  letter-spacing: -8px;
+  opacity: .09;
+  transform: rotate(-90deg);
+  right: -85px;
+  top: 130px;
+  pointer-events: none;
+}
+
+.panel-top {
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  opacity: .8;
+}
+
+.panel-middle {
+  position: relative;
+  z-index: 1;
+}
+
+.panel-middle .big-number {
+  font-family: var(--serif);
+  font-size: 92px;
+  line-height: 1;
+  letter-spacing: -5px;
+}
+
+.panel-middle h2 {
+  font-family: var(--serif);
+  font-size: 34px;
+  line-height: 1.15;
+  font-weight: 500;
+  max-width: 330px;
+  margin-top: 15px;
+}
+
+.panel-middle p {
+  font-size: 12px;
+  line-height: 1.8;
+  opacity: .8;
+  margin-top: 14px;
+  max-width: 290px;
+}
+
+.panel-bottom {
+  border-top: 1px solid rgba(255,255,255,.35);
+  padding-top: 18px;
+  display: flex;
+  justify-content: space-between;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* TICKER */
+
+.ticker {
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+  overflow: hidden;
+}
+
+.ticker-inner {
+  min-height: 59px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  width: 88%;
   max-width: 1440px;
   margin: auto;
 }
 
-.country-intro {
-  max-width: 650px;
+.ticker-label {
+  background: var(--blue);
+  color: white;
+  padding: 8px 11px;
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  white-space: nowrap;
+}
+
+.ticker-text {
+  font-size: 11px;
+  color: #62656e;
+  font-weight: 600;
+  letter-spacing: .2px;
+}
+
+/* SECTION FOUNDATIONS */
+
+.section {
+  padding: 90px 0;
+  border-bottom: 1px solid var(--line);
+}
+
+.section-heading {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 25px;
   margin-bottom: 38px;
 }
 
-.country-intro p {
-  color: #777a83;
-  font-size: 14px;
+.section-heading h2 {
+  font-family: var(--serif);
+  font-size: clamp(37px, 5vw, 58px);
+  line-height: 1.05;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+  margin-top: 15px;
+}
+
+.section-heading p {
+  color: var(--muted);
+  font-size: 12px;
   line-height: 1.8;
-  margin-top: 17px;
+  max-width: 330px;
+}
+
+/* FOOTER FOUNDATION */
+
+.site-footer {
+  background: #17191f;
+  color: white;
+  padding: 55px 0 25px;
+}
+
+.footer-logo {
+  font-size: 27px;
+  font-weight: 800;
+  letter-spacing: -1.5px;
+}
+
+.footer-logo span {
+  color: #7790ff;
+}
+
+.footer-bottom {
+  border-top: 1px solid rgba(255,255,255,.18);
+  margin-top: 35px;
+  padding-top: 20px;
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  color: #a4a6ad;
+  font-size: 10px;
+}
+
+/* MOBILE */
+
+@media (max-width: 850px) {
+  .main-nav {
+    gap: 14px;
+  }
+
+  .main-nav a {
+    font-size: 10px;
+  }
+
+  .hero-grid {
+    gap: 35px;
+  }
+
+  .hero h1 {
+    letter-spacing: -2.5px;
+  }
+}
+
+@media (max-width: 650px) {
+  .container, .header-inner, .ticker-inner {
+    width: 88%;
+  }
+
+  .announcement {
+    font-size: 8px;
+    letter-spacing: 1.2px;
+  }
+
+  .header-inner {
+    min-height: 69px;
+  }
+
+  .logo {
+    font-size: 24px;
+  }
+
+  .main-nav {
+    display: none;
+  }
+
+  .header-cta {
+    padding: 11px 13px;
+    font-size: 9px;
+  }
+
+  .hero {
+    padding: 60px 0 48px;
+  }
+
+  .hero-grid {
+    grid-template-columns: 1fr;
+    gap: 42px;
+  }
+
+  .hero h1 {
+    font-size: clamp(54px, 14vw, 78px);
+    letter-spacing: -2.5px;
+  }
+
+  .hero-description {
+    font-size: 13px;
+  }
+
+  .hero-panel {
+    min-height: 340px;
+    padding: 26px;
+  }
+
+  .panel-middle .big-number {
+    font-size: 76px;
+  }
+
+  .panel-middle h2 {
+    font-size: 29px;
+  }
+
+  .ticker-inner {
+    gap: 13px;
+  }
+
+  .ticker-text {
+    font-size: 9px;
+    line-height: 1.6;
+  }
+
+  .section {
+    padding: 65px 0;
+  }
+
+  .section-heading {
+    display: block;
+  }
+
+  .section-heading p {
+    margin-top: 17px;
+  }
+
+  .footer-bottom {
+    flex-direction: column;
+  }
+}
+</style>
+</head>
+
+<body>
+<div class="site-shell">
+
+<div class="announcement">
+  YOUR COUNTRY. YOUR POLITICS. YOUR FUTURE.
+</div>
+
+<header class="site-header">
+  <div class="header-inner">
+    <a href="#" class="logo">politics<span>.co</span></a>
+
+    <nav class="main-nav">
+      <a href="#countries">COUNTRIES</a>
+      <a href="#explained">EXPLAINED</a>
+      <a href="#quiz">QUIZZES</a>
+      <a href="#factcheck">FACT CHECK</a>
+    </nav>
+
+    <a href="#learn" class="header-cta">START LEARNING ↗</a>
+  </div>
+</header>
+
+<main>
+
+<section class="hero" id="learn">
+  <div class="container hero-grid">
+
+    <div class="hero-copy">
+      <div class="eyebrow">A NEW WAY TO UNDERSTAND POLITICS</div>
+
+      <h1>
+        Don't just<br>
+        scroll.<br>
+        <em>Understand.</em>
+      </h1>
+
+      <p class="hero-description">
+        Politics shapes your everyday life. So why should understanding
+        it be complicated? Explore your country's political system,
+        challenge what you see online and make sense of the world around you.
+      </p>
+
+      <div class="hero-actions">
+        <a href="#countries" class="primary-button">
+          EXPLORE POLITICS <span>↗</span>
+        </a>
+        <a href="#explained" class="secondary-link">
+          WHERE DO I START?
+        </a>
+      </div>
+    </div>
+
+    <div class="hero-panel">
+      <div class="panel-top">THE NEXT GENERATION OF INFORMED CITIZENS</div>
+
+      <div class="panel-middle">
+        <div class="big-number">01.</div>
+        <h2>Knowledge is your most powerful tool.</h2>
+        <p>
+          Understand the decisions, institutions and ideas
+          shaping the world you live in.
+        </p>
+      </div>
+
+      <div class="panel-bottom">
+        <span>INFORM YOURSELF.</span>
+        <span>THINK CRITICALLY.</span>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<div class="ticker">
+  <div class="ticker-inner">
+    <span class="ticker-label">THE IDEA</span>
+    <span class="ticker-text">
+      An informed generation is a stronger generation. &nbsp; —
+      Learn. Question. Understand. &nbsp; —
+      Politics belongs to everyone.
+    </span>
+  </div>
+</div>
+</main>
+</div>
+</body>
+</html>
+</main>
+
+<!-- SECTION 2: HOMEPAGE + COUNTRY GUIDES -->
+
+<style>
+/* EDITORIAL INTRO */
+.intro-section {
+  padding: 75px 0 85px;
+  background: var(--white);
+  border-bottom: 1px solid var(--line);
+}
+
+.intro-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 65px;
+  align-items: start;
+}
+
+.intro-title {
+  font-family: var(--serif);
+  font-size: clamp(36px, 5vw, 57px);
+  line-height: 1.1;
+  font-weight: 600;
+  letter-spacing: -1.5px;
+}
+
+.intro-title em {
+  color: var(--blue);
+}
+
+.intro-copy {
+  color: var(--muted);
+  font-size: 14px;
+  line-height: 2;
+  padding-top: 8px;
+}
+
+.intro-copy strong {
+  color: var(--ink);
+}
+
+/* FEATURE CARDS */
+.feature-section {
+  padding: 85px 0;
+  background: var(--cream);
+}
+
+.feature-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 17px;
+}
+
+.feature-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 27px;
+  min-height: 245px;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  transition: .25s ease;
+}
+
+.feature-card:hover {
+  border-color: var(--blue);
+  transform: translateY(-4px);
+}
+
+.feature-icon {
+  width: 42px;
+  height: 42px;
+  display: grid;
+  place-items: center;
+  background: var(--pale-blue);
+  color: var(--blue);
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.feature-card h3 {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 600;
+  margin-top: 25px;
+}
+
+.feature-card p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 9px;
+}
+
+.feature-arrow {
+  color: var(--blue);
+  font-size: 21px;
+  margin-top: 20px;
+}
+
+/* COUNTRY SECTION */
+.country-section {
+  padding: 90px 0;
+  background: var(--white);
+  border-top: 1px solid var(--line);
+}
+
+.country-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 38px;
+}
+
+.country-intro h2 {
+  font-family: var(--serif);
+  font-size: clamp(38px, 5vw, 58px);
+  line-height: 1.08;
+  letter-spacing: -1.5px;
+  margin-top: 15px;
+}
+
+.country-intro p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 310px;
 }
 
 .country-selector {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 11px;
+  margin-bottom: 20px;
+}
+
+.country-button {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  padding: 16px 13px;
+  text-align: left;
+  color: var(--ink);
+  transition: .2s ease;
+}
+
+.country-button:hover,
+.country-button.active {
+  background: var(--blue);
+  color: white;
+  border-color: var(--blue);
+}
+
+.country-button .country-flag {
+  font-size: 24px;
+  display: block;
+  margin-bottom: 11px;
+}
+
+.country-button strong {
+  font-size: 12px;
+  display: block;
+}
+
+.country-button small {
+  display: block;
+  margin-top: 5px;
+  font-size: 9px;
+  opacity: .7;
+}
+
+.country-detail {
+  background: var(--cream);
+  border: 1px solid var(--line);
+  padding: 35px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  min-height: 270px;
+}
+
+.country-detail h3 {
+  font-family: var(--serif);
+  font-size: 34px;
+  margin: 12px 0;
+}
+
+.country-detail p {
+  color: var(--muted);
+  font-size: 13px;
+  line-height: 1.9;
+}
+
+.country-facts {
+  display: grid;
+  gap: 12px;
+}
+
+.country-fact {
+  background: var(--white);
+  padding: 16px 18px;
+  border-left: 3px solid var(--blue);
+}
+
+.country-fact span {
+  color: var(--blue);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.country-fact strong {
+  display: block;
+  margin-top: 6px;
+  font-size: 13px;
+}
+
+.country-sources {
+  margin-top: 22px;
   display: flex;
   flex-wrap: wrap;
   gap: 10px;
-  margin-bottom: 30px;
 }
 
-.country-option {
-  background: #f6f4ee;
-  border: 1px solid #deddd6;
-  padding: 13px 17px;
-  color: #17191f;
-  font-size: 12px;
+.country-sources a {
+  color: var(--blue);
+  border-bottom: 1px solid var(--blue);
+  font-size: 11px;
   font-weight: 700;
-  transition: .2s;
+  padding-bottom: 3px;
 }
 
-.country-option:hover,
-.country-option.active {
-  background: #2449d8;
-  color: white;
-  border-color: #2449d8;
+/* RESPONSIVE */
+@media(max-width: 750px) {
+  .intro-grid {
+    grid-template-columns: 1fr;
+    gap: 22px;
+  }
+
+  .feature-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .feature-card {
+    min-height: 205px;
+  }
+
+  .country-intro {
+    display: block;
+  }
+
+  .country-intro p {
+    margin-top: 17px;
+  }
+
+  .country-selector {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .country-detail {
+    grid-template-columns: 1fr;
+    padding: 24px;
+    gap: 22px;
+  }
+}
+</style>
+
+<!-- INTRODUCTION -->
+<section class="intro-section">
+  <div class="container intro-grid">
+    <div>
+      <div class="eyebrow">POLITICS, MADE ACCESSIBLE</div>
+      <h2 class="intro-title">
+        You don't need a degree in politics to <em>understand it.</em>
+      </h2>
+    </div>
+
+    <div class="intro-copy">
+      <p>
+        Who makes the laws? What does parliament actually do?
+        How does an election change a country?
+      </p>
+      <br>
+      <p>
+        <strong>Politics.co</strong> breaks down the systems, institutions
+        and decisions that shape everyday life. No complicated jargon.
+        No political persuasion. Just clear, accessible information
+        that helps you form your own opinions.
+      </p>
+    </div>
+  </div>
+</section>
+
+<!-- THREE FEATURE CARDS -->
+<section class="feature-section">
+  <div class="container">
+    <div class="section-heading">
+      <div>
+        <div class="eyebrow">YOUR STARTING POINT</div>
+        <h2>Explore. Learn. Question.</h2>
+      </div>
+      <p>
+        Understand the world around you, one topic at a time.
+      </p>
+    </div>
+
+    <div class="feature-grid">
+      <a href="#countries" class="feature-card">
+        <div>
+          <div class="feature-icon">01</div>
+          <h3>Know your country.</h3>
+          <p>
+            Discover how governments, parliaments and political
+            institutions work around the world.
+          </p>
+        </div>
+        <div class="feature-arrow">↗</div>
+      </a>
+
+      <a href="#explained" class="feature-card">
+        <div>
+          <div class="feature-icon">02</div>
+          <h3>Understand the system.</h3>
+          <p>
+            Learn political concepts, ideologies, elections
+            and the institutions behind public decisions.
+          </p>
+        </div>
+        <div class="feature-arrow">↗</div>
+      </a>
+
+      <a href="#factcheck" class="feature-card">
+        <div>
+          <div class="feature-icon">03</div>
+          <h3>Think for yourself.</h3>
+          <p>
+            Question what you see online, recognise misleading
+            content and check information before sharing.
+          </p>
+        </div>
+        <div class="feature-arrow">↗</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- COUNTRY GUIDES -->
+<section class="country-section" id="countries">
+  <div class="container">
+
+    <div class="country-intro">
+      <div>
+        <div class="eyebrow">COUNTRY GUIDES</div>
+        <h2>Every country has<br>its own system.</h2>
+      </div>
+      <p>
+        Explore how different democracies organise power,
+        elect leaders and make decisions.
+        Select a country to discover more.
+      </p>
+    </div>
+
+    <div class="country-selector" id="countrySelector">
+
+      <button class="country-button active" data-country="portugal">
+        <span class="country-flag">🇵🇹</span>
+        <strong>Portugal</strong>
+        <small>Semi-presidential republic</small>
+      </button>
+
+      <button class="country-button" data-country="uk">
+        <span class="country-flag">🇬🇧</span>
+        <strong>United Kingdom</strong>
+        <small>Parliamentary monarchy</small>
+      </button>
+
+      <button class="country-button" data-country="usa">
+        <span class="country-flag">🇺🇸</span>
+        <strong>United States</strong>
+        <small>Federal presidential republic</small>
+      </button>
+
+      <button class="country-button" data-country="france">
+        <span class="country-flag">🇫🇷</span>
+        <strong>France</strong>
+        <small>Semi-presidential republic</small>
+      </button>
+
+      <button class="country-button" data-country="germany">
+        <span class="country-flag">🇩🇪</span>
+        <strong>Germany</strong>
+        <small>Federal parliamentary republic</small>
+      </button>
+
+      <button class="country-button" data-country="spain">
+        <span class="country-flag">🇪🇸</span>
+        <strong>Spain</strong>
+        <small>Parliamentary monarchy</small>
+      </button>
+
+      <button class="country-button" data-country="italy">
+        <span class="country-flag">🇮🇹</span>
+        <strong>Italy</strong>
+        <small>Parliamentary republic</small>
+      </button>
+
+      <button class="country-button" data-country="ireland">
+        <span class="country-flag">🇮🇪</span>
+        <strong>Ireland</strong>
+        <small>Parliamentary republic</small>
+      </button>
+
+    </div>
+
+    <div class="country-detail" id="countryDetail" aria-live="polite">
+      <div>
+        <div class="eyebrow">COUNTRY PROFILE</div>
+        <h3 id="countryName">Portugal</h3>
+        <p id="countryDescription">
+          Portugal is a semi-presidential democratic republic.
+          The President is the Head of State, while the Prime Minister
+          leads the Government. Political power is exercised through
+          elected institutions under the Constitution.
+        </p>
+
+        <div class="country-sources">
+          <a id="countrySource" href="https://www.parlamento.pt/" target="_blank" rel="noopener noreferrer">
+            Official parliament ↗
+          </a>
+          <a id="countryGovernment" href="https://www.portugal.gov.pt/" target="_blank" rel="noopener noreferrer">
+            Government website ↗
+          </a>
+        </div>
+      </div>
+
+      <div class="country-facts">
+        <div class="country-fact">
+          <span>Head of State</span>
+          <strong id="countryHead">President</strong>
+        </div>
+
+        <div class="country-fact">
+          <span>Head of Government</span>
+          <strong id="countryLeader">Prime Minister</strong>
+        </div>
+
+        <div class="country-fact">
+          <span>Legislature</span>
+          <strong id="countryLegislature">Assembly of the Republic</strong>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<script>
+/* COUNTRY GUIDE INTERACTION */
+
+const countryData = {
+  portugal: {
+    name: "Portugal",
+    description: "Portugal is a semi-presidential democratic republic. The President is the Head of State, while the Prime Minister leads the Government. Political power is exercised through elected institutions under the Constitution.",
+    head: "President",
+    leader: "Prime Minister",
+    legislature: "Assembly of the Republic",
+    source: "https://www.parlamento.pt/",
+    government: "https://www.portugal.gov.pt/"
+  },
+
+  uk: {
+    name: "United Kingdom",
+    description: "The United Kingdom is a constitutional parliamentary monarchy. The monarch is the Head of State, while the Prime Minister leads the Government. Parliament consists of the House of Commons, House of Lords and the Crown.",
+    head: "Monarch",
+    leader: "Prime Minister",
+    legislature: "UK Parliament",
+    source: "https://www.parliament.uk/",
+    government: "https://www.gov.uk/"
+  },
+
+  usa: {
+    name: "United States",
+    description: "The United States is a federal presidential republic. The President serves as both Head of State and Head of Government. Power is divided between the federal government and the states, with three branches of government.",
+    head: "President",
+    leader: "President",
+    legislature: "Congress",
+    source: "https://www.congress.gov/",
+    government: "https://www.usa.gov/"
+  },
+
+  france: {
+    name: "France",
+    description: "France is a semi-presidential republic. The President is Head of State and appoints a Prime Minister who leads the Government. Executive power is shared, while Parliament consists of the National Assembly and Senate.",
+    head: "President",
+    leader: "Prime Minister",
+    legislature: "Parliament",
+    source: "https://www.assemblee-nationale.fr/",
+    government: "https://www.gouvernement.fr/"
+  },
+
+  germany: {
+    name: "Germany",
+    description: "Germany is a federal parliamentary republic. The Federal President is Head of State, while the Federal Chancellor leads the Government. The Bundestag is the main elected federal legislative chamber.",
+    head: "Federal President",
+    leader: "Federal Chancellor",
+    legislature: "Bundestag and Bundesrat",
+    source: "https://www.bundestag.de/en",
+    government: "https://www.bundesregierung.de/breg-en"
+  },
+
+  spain: {
+    name: "Spain",
+    description: "Spain is a parliamentary constitutional monarchy. The monarch is Head of State, while the President of the Government leads the executive. The Cortes Generales is made up of the Congress of Deputies and the Senate.",
+    head: "Monarch",
+    leader: "President of the Government",
+    legislature: "Cortes Generales",
+    source: "https://www.congreso.es/",
+    government: "https://www.lamoncloa.gob.es/"
+  },
+
+  italy: {
+    name: "Italy",
+    description: "Italy is a parliamentary republic. The President is Head of State, while the Prime Minister leads the Government. Parliament has two chambers: the Chamber of Deputies and the Senate of the Republic.",
+    head: "President",
+    leader: "Prime Minister",
+    legislature: "Parliament",
+    source: "https://www.camera.it/",
+    government: "https://www.governo.it/en"
+  },
+
+  ireland: {
+    name: "Ireland",
+    description: "Ireland is a parliamentary republic. The President is Head of State, while the Taoiseach leads the Government. The national parliament, the Oireachtas, consists of the President, Dáil Éireann and Seanad Éireann.",
+    head: "President",
+    leader: "Taoiseach",
+    legislature: "Oireachtas",
+    source: "https://www.oireachtas.ie/en/",
+    government: "https://www.gov.ie/en/"
+  }
+};
+
+const countryButtons = document.querySelectorAll(".country-button");
+
+countryButtons.forEach(button => {
+  button.addEventListener("click", () => {
+    const country = countryData[button.dataset.country];
+
+    if (!country) return;
+
+    countryButtons.forEach(item => item.classList.remove("active"));
+    button.classList.add("active");
+
+    document.getElementById("countryName").textContent = country.name;
+    document.getElementById("countryDescription").textContent = country.description;
+    document.getElementById("countryHead").textContent = country.head;
+    document.getElementById("countryLeader").textContent = country.leader;
+    document.getElementById("countryLegislature").textContent = country.legislature;
+    document.getElementById("countrySource").href = country.source;
+    document.getElementById("countryGovernment").href = country.government;
+  });
+});
+</script>
+
+<!-- END SECTION 2 -->
+
+<!-- SECTION 3: POLITICS EXPLAINED -->
+
+<style>
+.explained-section {
+  background: var(--cream);
+  padding: 90px 0;
+  border-bottom: 1px solid var(--line);
 }
 
-.country-profile {
-  background: #f6f4ee;
-  border: 1px solid #deddd6;
-  padding: 38px;
+.explained-intro {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 30px;
+  margin-bottom: 42px;
+}
+
+.explained-intro h2 {
+  font-family: var(--serif);
+  font-size: clamp(40px, 5vw, 61px);
+  line-height: 1.05;
+  letter-spacing: -1.5px;
+  margin-top: 15px;
+}
+
+.explained-intro h2 em {
+  color: var(--blue);
+}
+
+.explained-intro p {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.9;
+  max-width: 310px;
+}
+
+.explained-topics {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 13px;
+}
+
+.explained-card {
+  background: var(--white);
+  border: 1px solid var(--line);
+  padding: 26px;
+  transition: .2s ease;
+}
+
+.explained-card:hover,
+.explained-card.open {
+  border-color: var(--blue);
+}
+
+.explained-toggle {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--ink);
+  text-align: left;
+}
+
+.explained-card-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 15px;
+}
+
+.explained-number {
+  color: var(--blue);
+  font-size: 10px;
+  font-weight: 800;
+  letter-spacing: 1.5px;
+}
+
+.explained-plus {
+  color: var(--blue);
+  font-size: 25px;
+  font-weight: 400;
+  transition: transform .2s ease;
+}
+
+.explained-card.open .explained-plus {
+  transform: rotate(45deg);
+}
+
+.explained-toggle h3 {
+  font-family: var(--serif);
+  font-size: 25px;
+  font-weight: 600;
+  margin-top: 17px;
+}
+
+.topic-summary {
+  color: var(--muted);
+  font-size: 12px;
+  line-height: 1.8;
+  margin-top: 9px;
+}
+
+.explained-content {
   display: none;
+  border-top: 1px solid var(--line);
+  margin-top: 23px;
+  padding-top: 21px;
 }
 
-.country-profile.active {
+.explained-card.open .explained-content {
   display: block;
-  animation: countryFade .3s ease;
+  animation: explanationFade .25s ease;
 }
 
-@keyframes countryFade {
-  from { opacity: 0; transform: translateY(8px); }
+@keyframes explanationFade {
+  from { opacity: 0; transform: translateY(5px); }
   to { opacity: 1; transform: translateY(0); }
 }
 
-.country-profile-header {
-  display: flex;
-  justify-content: space-between;
-  align-items: flex-start;
-  gap: 20px;
-  margin-bottom: 30px;
+.explained-content p {
+  color: #555963;
+  font-size: 12px;
+  line-height: 1.95;
+  margin-bottom: 14px;
 }
 
-.country-profile h3 {
-  font-family: "Playfair Display", Georgia, serif;
-  font-size: clamp(32px, 5vw, 48px);
+.explained-content strong {
+  color: var(--ink);
+}
+
+.explained-label {
+  color: var(--blue);
+  font-size: 9px;
+  font-weight: 800;
+  letter-spacing: 1.4px;
+  text-transform: uppercase;
+  margin: 20px 0 9px;
+}
+
+.explained-example {
+  background: var(--pale-blue);
+  padding: 17px;
+  color: #303e73;
+  font-size: 12px;
+  line-height: 1.8;
+}
+
+.explained-bottom {
+  margin-top: 27px;
+  padding: 21px 24px;
+  background: var(--blue);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.explained-bottom p {
+  font-size: 12px;
+  line-height: 1.7;
+}
+
+.explained-bottom strong {
+  font-family: var(--serif);
+  font-size: 20px;
   font-weight: 600;
 }
 
-.country-type {
+@media(max-width: 700px) {
+  .explained-intro {
+    display: block;
+  }
+
+  .explained-intro p {
+    margin-top: 17px;
+  }
+
+  .explained-topics {
+    grid-template-columns: 1fr;
+  }
+
+  .explained-card {
+    padding: 22px;
+  }
+
+  .explained-bottom {
+    align-items: flex-start;
+    flex-direction: column;
+  }
+}
+</style>
+
+<section class="explained-section" id="explained">
+  <div class="container">
+
+    <div class="explained-intro">
+      <div>
+        <div class="eyebrow">POLITICS, EXPLAINED</div>
+        <h2>Let's start with<br>the <em>basics.</em></h2>
+      </div>
+      <p>
+        Political language can feel complicated.
+        These guides break down the concepts, institutions
+        and ideas that help you understand how politics works.
+        Select a topic to explore.
+      </p>
+    </div>
+
+    <div class="explained-topics">
+
+      <!-- 01 DEMOCRACY -->
+      <article class="explained-card">
+        <button class="explained-toggle" aria-expanded="false">
+          <div class="explained-card-top">
+            <span class="explained-number">01 / THE SYSTEM</span>
+            <span class="explained-plus">+</span>
+          </div>
+          <h3>What is democracy?</h3>
+          <p class="topic-summary">
+            Understand how citizens participate in political power
+            and why democratic institutions matter.
+          </p>
+        </button>
+        <div class="explained-content">
+          <p>
+            <strong>Democracy</strong> is a system of government in which
+            political authority ultimately comes from the people.
+            Citizens can participate directly or elect representatives
+            to make decisions on their behalf.
+          </p>
+          <p>
+            In a representative democracy, citizens vote in elections.
+            Elected representatives then make laws and oversee government
+            within constitutional limits.
+          </p>
+          <div class="explained-label">Key characteristics</div>
+          <p>
+            <strong>Free elections:</strong> Citizens can choose between
+            competing candidates or parties.
+          </p>
+          <p>
+            <strong>Political rights:</strong> Freedom of expression,
+            association and participation.
+          </p>
+          <p>
+            <strong>Rule of law:</strong> Government and citizens are
+            subject to the law.
+          </p>
+          <p>
+            <strong>Accountability:</strong> Those in power can be
+            questioned and held responsible.
+          </p>
+          <div class="explained-example">
+            <strong>Example:</strong> In Portugal, citizens elect members
+            of the Assembly of the Republic. These representatives
+            debate and vote on legislation.
+          </div>
+        </div>
+      </article>
+
+      <!-- 02 PARLIAMENT -->
+      <article class="explained-card">
+        <button class="explained-toggle" aria-expanded="false">
+          <div class="explained-card-top">
+            <span class="explained-number">02 / INSTITUTIONS</span>
+            <span class="explained-plus">+</span>
+          </div>
+          <h3>What does Parliament do?</h3>
+          <p class="topic-summary">
+            Discover how laws are debated, approved and how
+            elected representatives scrutinise government.
+          </p>
+        </button>
+        <div class="explained-content">
+          <p>
+            A <strong>parliament</strong> is a legislative institution.
+            Its members represent citizens and perform important
+            functions in a political system.
+          </p>
+          <div class="explained-label">Its main functions</div>
+          <p>
+            <strong>Making laws:</strong> Parliament debates proposals
+            and votes on legislation.
+          </p>
+          <p>
+            <strong>Scrutinising government:</strong> Representatives
+            question ministers and examine government decisions.
+          </p>
+          <p>
+            <strong>Approving public spending:</strong> In many systems,
+            parliament approves the national budget and examines
+            how public money is used.
+          </p>
+          <p>
+            <strong>Representing citizens:</strong> Members raise
+            concerns and debate issues affecting their constituents.
+          </p>
+          <div class="explained-example">
+            <strong>Example:</strong> The UK Parliament has two chambers:
+            the House of Commons and the House of Lords. The Commons
+            is elected, while the Lords is unelected.
+          </div>
+        </div>
+      </article>
+
+      <!-- 03 GOVERNMENT AND STATE -->
+      <article class="explained-card">
+        <button class="explained-toggle" aria-expanded="false">
+          <div class="explained-card-top">
+            <span class="explained-number">03 / POWER</span>
+            <span class="explained-plus">+</span>
+          </div>
+          <h3>Government vs State</h3>
+          <p class="topic-summary">
+            They sound similar, but they are not the same.
+            Learn the distinction.
+          </p>
+        </button>
+        <div class="explained-content">
+          <p>
+            The <strong>government</strong> is the group of political
+            leaders and institutions responsible for directing
+            public policy and running the executive.
+          </p>
+          <p>
+            The <strong>state</strong> is the wider and more permanent
+            political organisation of a country. It includes public
+            institutions, territory, population and sovereignty.
+          </p>
+          <div class="explained-label">The difference</div>
+          <p>
+            Governments can change after elections, resignations
+            or political crises. The state and its institutions
+            generally continue to exist.
+          </p>
+          <div class="explained-example">
+            <strong>Example:</strong> When a new government takes office
+            after an election, the country's courts, public services
+            and constitutional institutions do not simply disappear.
+            They remain part of the state.
+          </div>
+        </div>
+      </article>
+
+      <!-- 04 ELECTIONS -->
+      <article class="explained-card">
+        <button class="explained-toggle" aria-expanded="false">
+          <div class="explained-card-top">
+            <span class="explained-number">04 / PARTICIPATION</span>
+            <span class="explained-plus">+</span>
+          </div>
+          <h3>How do elections work?</h3>
+          <p class="topic-summary">
+            Understand voting systems, constituencies,
+            majorities and the formation of governments.
+          </p>
+        </button>
+        <div class="explained-content">
+          <p>
+            Elections allow eligible citizens to choose representatives
+            or decide certain political questions through voting.
+            The rules used to translate votes into seats are called
+            <strong>electoral systems</strong>.
+          </p>
+          <div class="explained-label">Different electoral systems</div>
+          <p>
+            <strong>First-past-the-post:</strong> The candidate with
+            the most votes in a constituency wins that seat.
+          </p>
+          <p>
+            <strong>Proportional representation:</strong> Seats are
+            allocated broadly in proportion to the votes parties receive,
+            according to the particular system.
+          </p>
+          <p>
+            <strong>Two-round systems:</strong> A second round may be
+            held if no candidate meets the required threshold in the first.
+          </p>
+          <div class="explained-example">
+            <strong>Example:</strong> Portugal uses proportional
+            representation in legislative elections, with seats
+            allocated in multi-member constituencies.
+          </div>
+        </div>
+      </article>
+
+      <!-- 05 IDEOLOGIES -->
+      <article class="explained-card">
+        <button class="explained-toggle" aria-expanded="false">
+          <div class="explained-card-top">
+            <span class="explained-number">05 / IDEAS</span>
+            <span class="explained-plus">+</span>
+          </div>
+          <h3>Political ideologies</h3>
+          <p class="topic-summary">
+            Explore liberalism, conservatism, socialism,
+            environmentalism and other political traditions.
+          </p>
+        </button>
+        <div class="explained-content">
+          <p>
+            A <strong>political ideology</strong> is a collection
+            of ideas about how society should be organised,
+            how power should be exercised and what governments
+            should prioritise.
+          </p>
+          <div class="explained-label">Some major traditions</div>
+          <p>
+            <strong>Liberalism:</strong> Traditionally emphasises
+            individual liberty, rights and constitutional government.
+          </p>
+          <p>
+            <strong>Conservatism:</strong> Often values continuity,
+            established institutions, tradition and gradual change.
+          </p>
+          <p>
+            <strong>Socialism:</strong> Emphasises social and economic
+            equality and collective responsibility, with different
+            traditions proposing different approaches.
+          </p>
+          <p>
+            <strong>Environmentalism:</strong> Places environmental
+            protection and ecological sustainability at the centre
+            of political decision-making.
+          </p>
+          <p>
+            <strong>Social democracy:</strong> Supports democratic
+            government alongside social protections and regulation
+            of market economies.
+          </p>
+          <div class="explained-example">
+            <strong>Remember:</strong> Political labels are broad.
+            Parties within the same tradition can disagree substantially.
+            Understanding an ideology does not mean endorsing it.
+          </div>
+        </div>
+      </article>
+
+      <!-- 06 EUROPEAN UNION -->
+      <article class="explained-card">
+        <button class="explained-toggle" aria-expanded="false">
+          <div class="explained-card-top">
+            <span class="explained-number">06 / EUROPE</span>
+            <span class="explained-plus">+</span>
+          </div>
+          <h3>How does the EU work?</h3>
+          <p class="topic-summary">
+            Meet the institutions that make decisions
+            affecting the European Union.
+          </p>
+        </button>
+        <div class="explained-content">
+          <p>
+            The <strong>European Union</strong> is a political and
+            economic union of European countries. Its institutions
+            allow member states and EU citizens to participate
+            in making common decisions.
+          </p>
+          <div class="explained-label">The main institutions</div>
+          <p>
+            <strong>European Commission:</strong> Proposes new EU laws,
+            implements policies and monitors the application of EU law.
+          </p>
+          <p>
+            <strong>European Parliament:</strong> Directly elected
+            by EU citizens. It shares legislative and budgetary
+            powers with the Council of the EU.
+          </p>
+          <p>
+            <strong>Council of the European Union:</strong> Brings
+            together national government ministers to negotiate
+            and adopt legislation with Parliament.
+          </p>
+          <p>
+            <strong>European Council:</strong> Brings together
+            national leaders to set the EU's broad political direction.
+          </p>
+          <p>
+            <strong>Court of Justice of the EU:</strong> Ensures
+            EU law is interpreted and applied consistently.
+          </p>
+          <div class="explained-example">
+            <strong>Example:</strong> A proposal for an EU law will
+            generally involve the Commission, the Parliament and
+            the Council of the EU. Each has a different role.
+          </div>
+          <div class="country-sources">
+            <a href="https://european-union.europa.eu/institutions-law-budget/institutions-and-bodies_en" target="_blank" rel="noopener noreferrer">
+              Official EU institutions guide ↗
+            </a>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="explained-bottom">
+      <div>
+        <strong>Knowledge before opinion.</strong>
+        <p>Understanding different viewpoints is part of understanding politics.</p>
+      </div>
+      <span>THINK CRITICALLY. ↗</span>
+    </div>
+
+  </div>
+</section>
+
+<script>
+/* POLITICS EXPLAINED ACCORDION */
+
+document.querySelectorAll(".explained-toggle").forEach(button => {
+  button.addEventListener("click", () => {
+    const card = button.closest(".explained-card");
+    const isOpen = card.classList.contains("open");
+
+    card.classList.toggle("open", !isOpen);
+    button.setAttribute("aria-expanded", String(!isOpen));
+  });
+});
+</script>
+
+<!-- END SECTION 3 -->
+
+<!-- SECTION 4: QUIZZES, FACT CHECK & MEDIA LITERACY -->
+
+<style>
+.interactive-section {
+  padding: 90px 7%;
+  background: #f6f4ee;
+}
+.interactive-heading {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+.interactive-heading h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.2rem, 5vw, 4rem);
+  line-height: 1.05;
+  max-width: 650px;
+  margin: 10px 0;
+  color: #171717;
+}
+.interactive-heading p {
+  color: #666;
+  max-width: 420px;
+  line-height: 1.7;
+}
+.interactive-label {
+  color: #2449d8;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+}
+.quiz-layout {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 22px;
+  align-items: stretch;
+}
+.quiz-panel, .fact-panel, .think-panel {
+  background: white;
+  padding: 32px;
+  border: 1px solid #e8e5dc;
+  border-radius: 5px;
+}
+.quiz-panel h3, .fact-panel h3, .think-panel h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 27px;
+  margin: 12px 0;
+}
+.quiz-progress {
+  height: 5px;
+  background: #e9e9e9;
+  margin: 22px 0;
+  border-radius: 5px;
+  overflow: hidden;
+}
+.quiz-progress-fill {
+  height: 100%;
+  width: 0%;
+  background: #2449d8;
+  transition: width .3s;
+}
+.quiz-question {
+  font-size: 18px;
+  font-weight: 700;
+  line-height: 1.5;
+  margin: 20px 0;
+}
+.quiz-options {
+  display: grid;
+  gap: 10px;
+}
+.quiz-option {
+  width: 100%;
+  padding: 14px 16px;
+  border: 1px solid #dedede;
+  border-radius: 4px;
+  background: white;
+  color: #222;
+  text-align: left;
+  font: inherit;
+  cursor: pointer;
+  transition: .2s;
+}
+.quiz-option:hover:not(:disabled) {
+  border-color: #2449d8;
+  background: #f4f6ff;
+}
+.quiz-option:disabled { cursor: default; opacity: 1; }
+.quiz-option.correct {
+  border-color: #23834b;
+  background: #edf8f0;
+}
+.quiz-option.incorrect {
+  border-color: #c34a4a;
+  background: #fff0ef;
+}
+.quiz-feedback {
+  display: none;
+  padding: 14px;
+  margin-top: 16px;
+  background: #f2f4fb;
+  border-left: 3px solid #2449d8;
+  line-height: 1.6;
+  font-size: 14px;
+}
+.quiz-feedback.visible { display: block; }
+.quiz-next, .interactive-button {
+  background: #2449d8;
+  color: white;
+  border: none;
+  padding: 13px 20px;
+  border-radius: 3px;
+  font-weight: 700;
+  cursor: pointer;
+  margin-top: 18px;
+}
+.quiz-next:hover, .interactive-button:hover {
+  background: #1936a6;
+}
+.quiz-score {
+  font-size: 15px;
+  color: #666;
+  margin-top: 15px;
+}
+.quiz-result {
+  display: none;
+  padding: 20px;
+  background: #f2f4fb;
+  margin-top: 20px;
+}
+.quiz-result.visible { display: block; }
+.quiz-result strong {
+  font-family: 'Playfair Display', serif;
+  font-size: 32px;
+}
+.quiz-reset {
+  background: transparent;
+  color: #2449d8;
+  border: 1px solid #2449d8;
+  padding: 10px 15px;
+  margin-top: 15px;
+  cursor: pointer;
+}
+.mini-stat {
+  font-family: 'Playfair Display', serif;
+  font-size: 43px;
+  color: #2449d8;
+  margin: 20px 0 5px;
+}
+.fact-panel {
+  background: #2449d8;
+  color: white;
+}
+.fact-panel .interactive-label { color: #dce4ff; }
+.fact-panel p { line-height: 1.7; color: #e7ebff; }
+.fact-panel h3 { color: white; }
+.fact-panel .interactive-button {
+  background: white;
+  color: #2449d8;
+}
+.fact-panel .interactive-button:hover {
+  background: #e8edff;
+}
+.fact-checklist {
+  display: grid;
+  gap: 12px;
+  margin: 20px 0;
+}
+.fact-check-item {
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  line-height: 1.5;
+  font-size: 14px;
+}
+.fact-check-item input {
+  accent-color: #2449d8;
+  width: 17px;
+  height: 17px;
+  flex-shrink: 0;
+  margin-top: 2px;
+}
+.fact-result {
+  display: none;
+  background: rgba(255,255,255,.15);
+  padding: 14px;
+  line-height: 1.6;
+  margin-top: 15px;
+}
+.fact-result.visible { display: block; }
+.think-panel {
+  margin-top: 22px;
+  background: #fff;
+}
+.think-scenario {
+  background: #f6f4ee;
+  padding: 22px;
+  margin: 20px 0;
+  border-left: 4px solid #2449d8;
+  line-height: 1.7;
+}
+.think-options {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+.think-choice {
+  border: 1px solid #ddd;
+  background: white;
+  padding: 15px;
+  text-align: left;
+  cursor: pointer;
+  border-radius: 3px;
+  font: inherit;
+  line-height: 1.5;
+}
+.think-choice:hover { border-color: #2449d8; }
+.think-choice.selected {
+  border-color: #2449d8;
+  background: #f0f3ff;
+}
+.think-explanation {
+  display: none;
+  margin-top: 18px;
+  padding: 16px;
+  background: #f2f4fb;
+  line-height: 1.7;
+}
+.think-explanation.visible { display: block; }
+@media(max-width: 760px) {
+  .interactive-section { padding: 65px 6%; }
+  .interactive-heading { display: block; }
+  .quiz-layout { grid-template-columns: 1fr; }
+  .quiz-panel, .fact-panel, .think-panel { padding: 23px; }
+  .think-options { grid-template-columns: 1fr; }
+}
+</style>
+
+<section class="interactive-section" id="quiz">
+  <div class="interactive-heading">
+    <div>
+      <span class="interactive-label">Learn by doing · 04</span>
+      <h2>Politics makes more sense when you get involved.</h2>
+    </div>
+    <p>Test what you know, challenge what you see online and learn to question information before you share it.</p>
+  </div>
+
+  <div class="quiz-layout">
+    <div class="quiz-panel">
+      <span class="interactive-label">The politics quiz</span>
+      <h3>How much do you really know?</h3>
+      <p style="color:#666;line-height:1.6;">Five questions. A little knowledge goes a long way.</p>
+
+      <div class="quiz-progress">
+        <div class="quiz-progress-fill" id="quizProgress"></div>
+      </div>
+
+      <div id="quizQuestionArea">
+        <div class="quiz-score" id="quizCounter">Question 1 of 5</div>
+        <div class="quiz-question" id="quizQuestion"></div>
+        <div class="quiz-options" id="quizOptions"></div>
+        <div class="quiz-feedback" id="quizFeedback"></div>
+        <button class="quiz-next" id="quizNext" style="display:none;">Next question →</button>
+      </div>
+
+      <div class="quiz-result" id="quizResult">
+        <strong id="quizFinalScore"></strong>
+        <p id="quizFinalMessage"></p>
+        <button class="quiz-reset" id="quizReset">Try again</button>
+      </div>
+    </div>
+
+    <div class="fact-panel" id="factcheck">
+      <span class="interactive-label">Fact check · 05</span>
+      <h3>Before you believe it, investigate it.</h3>
+      <p>Imagine you see a political claim online. Use this checklist to practise evaluating it instead of accepting it immediately.</p>
+
+      <div class="mini-stat">01.</div>
+      <p><strong>Your example claim:</strong><br>
+      "A new law has been passed, and it affects every young person in the country."</p>
+      <p>What would you check before deciding whether this is accurate?</p>
+
+      <div class="fact-checklist">
+        <label class="fact-check-item"><input type="checkbox" class="fact-check-box"> Find the original law or official announcement.</label>
+        <label class="fact-check-item"><input type="checkbox" class="fact-check-box"> Check when the claim was published.</label>
+        <label class="fact-check-item"><input type="checkbox" class="fact-check-box"> See whether reliable independent sources report it.</label>
+        <label class="fact-check-item"><input type="checkbox" class="fact-check-box"> Check whether the law really applies to everyone.</label>
+      </div>
+
+      <button class="interactive-button" id="factCheckButton">Check my research habits →</button>
+      <div class="fact-result" id="factResult"></div>
+    </div>
+  </div>
+
+  <div class="think-panel" id="think">
+    <span class="interactive-label">Think before you share · 06</span>
+    <h3>Would you share this post?</h3>
+    <p style="color:#666;line-height:1.7;">A quick exercise in spotting missing context and misleading political content.</p>
+
+    <div class="think-scenario">
+      <strong>THE POST</strong><br><br>
+      "SHOCKING! Politician announces that schools will be closed next week. Share this before it gets deleted!"<br><br>
+      <span style="color:#777;font-size:13px;">The post has no date, no link to an announcement and no named source.</span>
+    </div>
+
+    <p><strong>What is the most responsible next step?</strong></p>
+    <div class="think-options">
+      <button class="think-choice" data-think="share">Share it quickly so everyone knows.</button>
+      <button class="think-choice" data-think="comment">Believe it because it sounds urgent.</button>
+      <button class="think-choice" data-think="verify">Look for an official announcement and reliable reporting first.</button>
+      <button class="think-choice" data-think="ignore">Assume it is true because it has lots of likes.</button>
+    </div>
+
+    <div class="think-explanation" id="thinkExplanation"></div>
+  </div>
+</section>
+
+<script>
+(function() {
+  const questions = [
+    {
+      q: "What is the main role of a parliament?",
+      options: ["To interpret the law in court", "To debate and make laws", "To command the armed forces", "To run every local school"],
+      answer: 1,
+      explanation: "Parliaments debate proposed laws, scrutinise government and represent citizens. Their exact powers vary by country."
+    },
+    {
+      q: "What is a constitution?",
+      options: ["A political party's manifesto", "A country's fundamental rules and principles of government", "A list of election results", "A government budget"],
+      answer: 1,
+      explanation: "A constitution establishes the basic framework of a state, including institutions, powers and citizens' rights. Some constitutions are written in one document; others are not."
+    },
+    {
+      q: "What does 'coalition government' mean?",
+      options: ["One party governs alone", "Several political parties join to form a government", "The courts choose the government", "The head of state rules without parliament"],
+      answer: 1,
+      explanation: "A coalition is formed when two or more parties cooperate to govern, often because no single party has enough parliamentary support."
+    },
+    {
+      q: "Which is the strongest starting point for checking what a new law says?",
+      options: ["An anonymous social media post", "A screenshot with no source", "The official published law or parliamentary record", "A comment section"],
+      answer: 2,
+      explanation: "Primary sources, such as official legislation and parliamentary records, help you check what was actually approved."
+    },
+    {
+      q: "What is the purpose of opposition parties in a democracy?",
+      options: ["To prevent all laws from passing", "To scrutinise the government and offer alternatives", "To replace the courts", "To cancel elections"],
+      answer: 1,
+      explanation: "Opposition parties question government decisions, scrutinise policy and present alternative proposals."
+    }
+  ];
+
+  let current = 0;
+  let score = 0;
+  let answered = false;
+
+  const questionEl = document.getElementById("quizQuestion");
+  const optionsEl = document.getElementById("quizOptions");
+  const feedbackEl = document.getElementById("quizFeedback");
+  const nextBtn = document.getElementById("quizNext");
+  const counterEl = document.getElementById("quizCounter");
+  const progressEl = document.getElementById("quizProgress");
+  const resultEl = document.getElementById("quizResult");
+  const questionArea = document.getElementById("quizQuestionArea");
+
+  function renderQuestion() {
+    answered = false;
+    const item = questions[current];
+    counterEl.textContent = "Question " + (current + 1) + " of " + questions.length;
+    questionEl.textContent = item.q;
+    optionsEl.innerHTML = "";
+    feedbackEl.classList.remove("visible");
+    nextBtn.style.display = "none";
+    progressEl.style.width = (current / questions.length * 100) + "%";
+
+    item.options.forEach(function(option, index) {
+      const button = document.createElement("button");
+      button.className = "quiz-option";
+      button.textContent = option;
+      button.addEventListener("click", function() {
+        if (answered) return;
+        answered = true;
+        const correct = index === item.answer;
+        if (correct) score++;
+        button.classList.add(correct ? "correct" : "incorrect");
+
+        Array.from(optionsEl.children).forEach(function(other, otherIndex) {
+          other.disabled = true;
+          if (otherIndex === item.answer) other.classList.add("correct");
+        });
+
+        feedbackEl.textContent = (correct ? "Correct! " : "Not quite. ") + item.explanation;
+        feedbackEl.classList.add("visible");
+        nextBtn.style.display = "inline-block";
+        nextBtn.textContent = current === questions.length - 1 ? "See my results →" : "Next question →";
+      });
+      optionsEl.appendChild(button);
+    });
+  }
+
+  nextBtn.addEventListener("click", function() {
+    if (!answered) return;
+    current++;
+    if (current < questions.length) {
+      renderQuestion();
+    } else {
+      questionArea.style.display = "none";
+      resultEl.classList.add("visible");
+      progressEl.style.width = "100%";
+      document.getElementById("quizFinalScore").textContent = score + " / " + questions.length;
+      document.getElementById("quizFinalMessage").textContent =
+        score === 5 ? "Excellent work. You've got a strong foundation!" :
+        score >= 3 ? "Good effort! Keep exploring the topics to build your knowledge." :
+        "A starting point, not a final score. Explore the guides and try again!";
+    }
+  });
+
+  document.getElementById("quizReset").addEventListener("click", function() {
+    current = 0;
+    score = 0;
+    questionArea.style.display = "block";
+    resultEl.classList.remove("visible");
+    renderQuestion();
+  });
+
+  renderQuestion();
+
+  document.getElementById("factCheckButton").addEventListener("click", function() {
+    const boxes = Array.from(document.querySelectorAll(".fact-check-box"));
+    const checked = boxes.filter(function(box) { return box.checked; }).length;
+    const result = document.getElementById("factResult");
+    result.textContent = checked === 4
+      ? "Excellent! You considered all four important checks. Remember: a claim should be verified with evidence before you accept or share it."
+      : "You've selected " + checked + " of 4 checks. A careful fact-check should consider the original source, date, independent reporting and the exact scope of the claim.";
+    result.classList.add("visible");
+  });
+
+  document.querySelectorAll(".think-choice").forEach(function(button) {
+    button.addEventListener("click", function() {
+      document.querySelectorAll(".think-choice").forEach(function(choice) {
+        choice.classList.remove("selected");
+      });
+      button.classList.add("selected");
+
+      const explanation = document.getElementById("thinkExplanation");
+      if (button.dataset.think === "verify") {
+        explanation.textContent = "Exactly. Check the date, find the original announcement and look for reliable reporting. Urgency, likes and dramatic wording are not evidence.";
+      } else {
+        explanation.textContent = "Not quite. A post without a date or source should not be treated as confirmed. Look for an official announcement and reliable independent reporting before sharing.";
+      }
+      explanation.classList.add("visible");
+    });
+  });
+})();
+</script>
+
+<!-- END SECTION 4 -->
+
+<!-- SECTION 5: DAILY BRIEF, SOURCES & FOOTER -->
+
+<style>
+.daily-section {
+  padding: 90px 7%;
+  background: #fff;
+}
+.daily-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 25px;
+  margin-bottom: 35px;
+}
+.daily-header h2, .sources-section h2 {
+  font-family: 'Playfair Display', serif;
+  font-size: clamp(2.3rem, 5vw, 4rem);
+  line-height: 1.05;
+  margin: 12px 0;
+  color: #171717;
+}
+.daily-header p {
+  max-width: 400px;
+  color: #666;
+  line-height: 1.7;
+}
+.daily-grid {
+  display: grid;
+  grid-template-columns: 1.2fr .8fr;
+  gap: 20px;
+}
+.daily-feature {
+  background: #f6f4ee;
+  padding: 35px;
+  border-left: 5px solid #2449d8;
+}
+.daily-feature h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
+  margin: 15px 0;
+}
+.daily-feature p, .daily-side p {
+  line-height: 1.7;
+  color: #555;
+}
+.daily-side {
+  display: grid;
+  gap: 15px;
+}
+.daily-item {
+  border: 1px solid #e8e5dc;
+  padding: 23px;
+}
+.daily-item h4 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  margin: 8px 0;
+}
+.daily-tag {
   color: #2449d8;
   font-size: 10px;
   font-weight: 800;
   letter-spacing: 1.5px;
   text-transform: uppercase;
-  margin-top: 8px;
 }
-
-.country-flag {
-  font-size: 48px;
+.daily-disclaimer {
+  font-size: 12px;
+  color: #777;
+  margin-top: 20px;
+  line-height: 1.6;
+  border-top: 1px solid #e8e5dc;
+  padding-top: 15px;
 }
-
-.country-facts {
+.sources-section {
+  padding: 90px 7%;
+  background: #f6f4ee;
+}
+.sources-intro {
+  max-width: 600px;
+  color: #666;
+  line-height: 1.7;
+  margin-bottom: 35px;
+}
+.sources-grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 14px;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 15px;
 }
-
-.country-fact {
-  background: #fffefa;
-  padding: 22px;
-  border: 1px solid #deddd6;
+.source-card {
+  background: white;
+  padding: 25px;
+  border: 1px solid #e8e5dc;
 }
-
-.country-fact small {
-  display: block;
+.source-card h3 {
+  font-family: 'Playfair Display', serif;
+  font-size: 21px;
+  margin: 10px 0;
+}
+.source-card p {
+  font-size: 14px;
+  color: #666;
+  line-height: 1.6;
+  min-height: 65px;
+}
+.source-card a {
+  color: #2449d8;
+  font-weight: 700;
+  font-size: 13px;
+  text-decoration: none;
+}
+.source-card a:hover { text-decoration: underline; }
+.source-category {
   color: #2449d8;
   font-size: 10px;
   font-weight: 800;
-  letter-spacing: 1px;
+  letter-spacing: 1.5px;
   text-transform: uppercase;
-  margin-bottom: 10px;
 }
-
-.country-fact strong {
-  display: block;
-  font-size: 15px;
-  line-height: 1.5;
+.site-footer {
+  background: #171717;
+  color: white;
+  padding: 55px 7% 25px;
 }
-
-.country-fact p {
-  color: #777a83;
-  font-size: 12px;
-  line-height: 1.7;
-  margin-top: 8px;
-}
-
-.country-description {
-  color: #555963;
-  font-size: 14px;
-  line-height: 1.8;
-  margin: 25px 0;
-  max-width: 850px;
-}
-
-.country-links {
-  border-top: 1px solid #deddd6;
-  padding-top: 24px;
-}
-
-.country-links h4 {
-  font-size: 12px;
-  margin-bottom: 14px;
-}
-
-.country-links-list {
+.footer-top {
   display: flex;
+  justify-content: space-between;
+  gap: 30px;
   flex-wrap: wrap;
-  gap: 10px;
+  padding-bottom: 35px;
+  border-bottom: 1px solid #444;
 }
-
-.country-links-list a {
-  background: #e8edff;
-  color: #2449d8;
-  padding: 11px 14px;
-  font-size: 11px;
+.footer-brand {
+  font-family: 'Playfair Display', serif;
+  font-size: 30px;
   font-weight: 700;
 }
-
-.country-links-list a:hover {
-  background: #2449d8;
-  color: white;
+.footer-brand span { color: #7e98ff; }
+.footer-tagline {
+  color: #bbb;
+  margin-top: 8px;
+  font-size: 14px;
 }
-
-.country-note {
-  color: #777a83;
-  font-size: 11px;
-  line-height: 1.6;
-  margin-top: 20px;
+.footer-links {
+  display: flex;
+  gap: 20px;
+  flex-wrap: wrap;
+  align-items: center;
 }
-
-@media (max-width: 650px) {
-  .country-section {
-    padding: 65px 6%;
-  }
-
-  .country-profile {
-    padding: 22px;
-  }
-
-  .country-profile-header {
-    align-items: center;
-  }
-
-  .country-flag {
-    font-size: 38px;
-  }
-
-  .country-facts {
-    grid-template-columns: 1fr;
-  }
-
-  .country-option {
-    flex-grow: 1;
-  }
+.footer-links a {
+  color: #ddd;
+  text-decoration: none;
+  font-size: 13px;
 }
+.footer-links a:hover { color: white; }
+.footer-bottom {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  flex-wrap: wrap;
+  padding-top: 22px;
+  color: #999;
+  font-size: 12px;
+}
+@media(max-width: 760px) {
+  .daily-section, .sources-section { padding: 65px 6%; }
+  .daily-header { display: block; }
+  .daily-grid { grid-template-columns: 1fr; }
+  .sources-grid { grid-template-columns: 1fr; }
+  .source-card p { min-height: 0; }
+}
+</style>
 
-
-</head>
-
-<body>
-  
-<!-- STAGE 2 — COUNTRY GUIDES -->
-
-<section class="country-section" id="countries">
-  <div class="country-container">
-
-    <div class="country-intro">
-      <div class="eyebrow">Explore the world</div>
-      <h2 style="font-family: 'Playfair Display', Georgia, serif;
-      font-size: clamp(38px, 5vw, 58px);">
-        Understand your country's politics.
-      </h2>
-      <p>
-        Every country has its own political system, institutions
-        and way of making decisions. Select a country to discover
-        how its political system works.
-      </p>
+<section class="daily-section" id="learn">
+  <div class="daily-header">
+    <div>
+      <span class="interactive-label">Your daily guide · 07</span>
+      <h2>A little more informed, every day.</h2>
     </div>
+    <p>Politics moves quickly. Understanding it starts with knowing where to look and asking better questions.</p>
+  </div>
 
-    <div class="country-selector">
-      <button class="country-option active" data-country="portugal">🇵🇹 Portugal</button>
-      <button class="country-option" data-country="uk">🇬🇧 United Kingdom</button>
-      <button class="country-option" data-country="usa">🇺🇸 United States</button>
-      <button class="country-option" data-country="france">🇫🇷 France</button>
-      <button class="country-option" data-country="germany">🇩🇪 Germany</button>
-      <button class="country-option" data-country="spain">🇪🇸 Spain</button>
-      <button class="country-option" data-country="italy">🇮🇹 Italy</button>
-      <button class="country-option" data-country="ireland">🇮🇪 Ireland</button>
+  <div class="daily-grid">
+    <article class="daily-feature">
+      <span class="daily-tag">The big idea</span>
+      <h3>Why should young people care about politics?</h3>
+      <p>Decisions made by governments and elected representatives can influence education, transport, housing, employment, healthcare and the environment.</p>
+      <p>Understanding politics helps you recognise who makes those decisions, how they are challenged and how citizens can participate.</p>
+      <p>Being informed does not mean agreeing with everyone. It means having the knowledge to question decisions and form your own views.</p>
+    </article>
+
+    <div class="daily-side">
+      <article class="daily-item">
+        <span class="daily-tag">Understand the system</span>
+        <h4>Who makes the laws?</h4>
+        <p>Learn how elected representatives debate, amend and approve legislation, and why the process differs between countries.</p>
+      </article>
+      <article class="daily-item">
+        <span class="daily-tag">Media literacy</span>
+        <h4>Pause before you share.</h4>
+        <p>A headline is not the whole story. Check the original source, publication date and wider context.</p>
+      </article>
     </div>
+  </div>
 
-    <div id="countryProfiles">
+  <p class="daily-disclaimer">Editorial note: This is an educational sample brief, not a live news feed. It does not claim to report breaking news. Visit the sources below for current information and always check publication dates.</p>
+</section>
 
-      <article class="country-profile active" id="portugal">
-        <div class="country-profile-header">
-          <div>
-            <h3>Portugal</h3>
-            <div class="country-type">Semi-presidential republic</div>
-          </div>
-          <div class="country-flag">🇵🇹</div>
-        </div>
+<section class="sources-section" id="sources">
+  <span class="interactive-label">Go beyond the feed · 08</span>
+  <h2>Don't take our word for it.</h2>
+  <p class="sources-intro">Good political knowledge starts with reliable information. Explore official institutions, primary sources and independent fact-checking organisations. Always consider who produced a source and how its claims are supported.</p>
 
-        <div class="country-facts">
-          <div class="country-fact">
-            <small>Head of state</small>
-            <strong>President of the Republic</strong>
-            <p>Represents the state and has constitutional powers.</p>
-          </div>
-          <div class="country-fact">
-            <small>Head of government</small>
-            <strong>Prime Minister</strong>
-            <p>Leads the government and directs its political programme.</p>
-          </div>
-          <div class="country-fact">
-            <small>Parliament</small>
-            <strong>Assembly of the Republic</strong>
-            <p>A unicameral parliament responsible for legislation and scrutiny.</p>
-          </div>
-          <div class="country-fact">
-            <small>Political structure</small>
-            <strong>Unitary state</strong>
-            <p>Power is organised nationally, with autonomous regions in the Azores and Madeira.</p>
-          </div>
-        </div>
+  <div class="sources-grid">
+    <article class="source-card">
+      <span class="source-category">Portugal · Official</span>
+      <h3>Assembly of the Republic</h3>
+      <p>Follow parliamentary debates, legislation, representatives and the work of Portugal's parliament.</p>
+      <a href="https://www.parlamento.pt/" target="_blank" rel="noopener noreferrer">Visit Parliament →</a>
+    </article>
 
-        <p class="country-description">
-          Portugal is a democratic republic. The President is elected
-          directly by citizens, while the Prime Minister leads the
-          government. The government is politically accountable to
-          the Assembly of the Republic.
-        </p>
+    <article class="source-card">
+      <span class="source-category">European Union · Official</span>
+      <h3>European Parliament</h3>
+      <p>Understand EU lawmaking, parliamentary debates, elections and the work of MEPs.</p>
+      <a href="https://www.europarl.europa.eu/" target="_blank" rel="noopener noreferrer">Visit the European Parliament →</a>
+    </article>
 
-        <div class="country-links">
-          <h4>Explore official sources</h4>
-          <div class="country-links-list">
-            <a href="https://www.parlamento.pt/" target="_blank" rel="noopener">Parliament ↗</a>
-            <a href="https://www.presidencia.pt/" target="_blank" rel="noopener">Presidency ↗</a>
-            <a href="https://www.portugal.gov.pt/" target="_blank" rel="noopener">Government ↗</a>
-          </div>
-        </div>
-      </article>
+    <article class="source-card">
+      <span class="source-category">European Union · Official</span>
+      <h3>European Commission</h3>
+      <p>Explore the Commission's role, policy proposals, priorities and official announcements.</p>
+      <a href="https://commission.europa.eu/" target="_blank" rel="noopener noreferrer">Visit the Commission →</a>
+    </article>
 
-      <article class="country-profile" id="uk">
-        <div class="country-profile-header">
-          <div>
-            <h3>United Kingdom</h3>
-            <div class="country-type">Constitutional monarchy · Parliamentary democracy</div>
-          </div>
-          <div class="country-flag">🇬🇧</div>
-        </div>
+    <article class="source-card">
+      <span class="source-category">United Kingdom · Official</span>
+      <h3>UK Parliament</h3>
+      <p>Learn how the House of Commons and House of Lords work and how laws are made.</p>
+      <a href="https://www.parliament.uk/" target="_blank" rel="noopener noreferrer">Visit UK Parliament →</a>
+    </article>
 
-        <div class="country-facts">
-          <div class="country-fact">
-            <small>Head of state</small>
-            <strong>The Monarch</strong>
-            <p>Performs constitutional and ceremonial functions.</p>
-          </div>
-          <div class="country-fact">
-            <small>Head of government</small>
-            <strong>Prime Minister</strong>
-            <p>Leads the government and normally commands the confidence of the House of Commons.</p>
-          </div>
-          <div class="country-fact">
-            <small>Parliament</small>
-            <strong>House of Commons and House of Lords</strong>
-            <p>A bicameral legislature.</p>
-          </div>
-          <div class="country-fact">
-            <small>Political structure</small>
-            <strong>Unitary state with devolution</strong>
-            <p>Scotland, Wales and Northern Ireland have devolved institutions.</p>
-          </div>
-        </div>
+    <article class="source-card">
+      <span class="source-category">United States · Official</span>
+      <h3>U.S. Congress</h3>
+      <p>Access information about the House of Representatives, Senate and federal legislation.</p>
+      <a href="https://www.congress.gov/" target="_blank" rel="noopener noreferrer">Visit Congress.gov →</a>
+    </article>
 
-        <p class="country-description">
-          The UK is a parliamentary democracy with a constitutional
-          monarch. Citizens elect Members of Parliament to the House
-          of Commons. The government is formed by the political party
-          or grouping able to command confidence in that House.
-        </p>
+    <article class="source-card">
+      <span class="source-category">Fact checking · Independent</span>
+      <h3>Full Fact</h3>
+      <p>An independent UK fact-checking organisation that investigates claims made in public debate.</p>
+      <a href="https://fullfact.org/" target="_blank" rel="noopener noreferrer">Explore Full Fact →</a>
+    </article>
 
-        <div class="country-links">
-          <h4>Explore official sources</h4>
-          <div class="country-links-list">
-            <a href="https://www.parliament.uk/" target="_blank" rel="noopener">Parliament ↗</a>
-            <a href="https://www.gov.uk/" target="_blank" rel="noopener">Government ↗</a>
-            <a href="https://www.electoralcommission.org.uk/" target="_blank" rel="noopener">Electoral Commission ↗</a>
-          </div>
-        </div>
-      </article>
+    <article class="source-card">
+      <span class="source-category">Fact checking · Independent</span>
+      <h3>AP Fact Check</h3>
+      <p>Explore fact-checking articles from the Associated Press on public claims and current events.</p>
+      <a href="https://apnews.com/hub/ap-fact-check" target="_blank" rel="noopener noreferrer">Explore AP Fact Check →</a>
+    </article>
 
-      <article class="country-profile" id="usa">
-        <div class="country-profile-header">
-          <div>
-            <h3>United States</h3>
-            <div class="country-type">Federal presidential republic</div>
-          </div>
-          <div class="country-flag">🇺🇸</div>
-        </div>
+    <article class="source-card">
+      <span class="source-category">International · News</span>
+      <h3>Reuters</h3>
+      <p>Read international reporting and analysis. Compare coverage with other reputable sources.</p>
+      <a href="https://www.reuters.com/" target="_blank" rel="noopener noreferrer">Read Reuters →</a>
+    </article>
 
-        <div class="country-facts">
-          <div class="country-fact">
-            <small>Head of state</small>
-            <strong>President</strong>
-            <p>Also serves as head of the executive branch.</p>
-          </div>
-          <div class="country-fact">
-            <small>Head of government</small>
-            <strong>President</strong>
-            <p>Leads the federal executive and administration.</p>
-          </div>
-          <div class="country-fact">
-            <small>Congress</small>
-            <strong>House of Representatives and Senate</strong>
-            <p>A bicameral legislature.</p>
-          </div>
-          <div class="country-fact">
-            <small>Political structure</small>
-            <strong>Federal system</strong>
-            <p>Constitutional powers are divided between federal and state governments.</p>
-          </div>
-        </div>
-
-        <p class="country-description">
-          The United States has a presidential system based on
-          separation of powers. The President leads the executive
-          branch, Congress makes federal laws, and the judiciary
-          interprets the law. States also have their own governments.
-        </p>
-
-        <div class="country-links">
-          <h4>Explore official sources</h4>
-          <div class="country-links-list">
-            <a href="https://www.congress.gov/" target="_blank" rel="noopener">Congress ↗</a>
-            <a href="https://www.usa.gov/" target="_blank" rel="noopener">USA.gov ↗</a>
-            <a href="https://www.whitehouse.gov/" target="_blank" rel="noopener">White House ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="country-profile" id="france">
-        <div class="country-profile-header">
-          <div>
-            <h3>France</h3>
-            <div class="country-type">Semi-presidential republic</div>
-          </div>
-          <div class="country-flag">🇫🇷</div>
-        </div>
-
-        <div class="country-facts">
-          <div class="country-fact">
-            <small>Head of state</small>
-            <strong>President of the Republic</strong>
-            <p>Directly elected and holds important constitutional powers.</p>
-          </div>
-          <div class="country-fact">
-            <small>Head of government</small>
-            <strong>Prime Minister</strong>
-            <p>Leads the government and is responsible for its work.</p>
-          </div>
-          <div class="country-fact">
-            <small>Parliament</small>
-            <strong>National Assembly and Senate</strong>
-            <p>A bicameral legislature.</p>
-          </div>
-          <div class="country-fact">
-            <small>Political structure</small>
-            <strong>Unitary republic</strong>
-            <p>National government with territorial and local authorities.</p>
-          </div>
-        </div>
-
-        <p class="country-description">
-          France's Fifth Republic combines a directly elected
-          President with a Prime Minister and government. Parliament
-          consists of the National Assembly and Senate. The balance
-          of political power can depend on parliamentary majorities.
-        </p>
-
-        <div class="country-links">
-          <h4>Explore official sources</h4>
-          <div class="country-links-list">
-            <a href="https://www.assemblee-nationale.fr/" target="_blank" rel="noopener">National Assembly ↗</a>
-            <a href="https://www.senat.fr/" target="_blank" rel="noopener">Senate ↗</a>
-            <a href="https://www.elysee.fr/" target="_blank" rel="noopener">Presidency ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="country-profile" id="germany">
-        <div class="country-profile-header">
-          <div>
-            <h3>Germany</h3>
-            <div class="country-type">Federal parliamentary republic</div>
-          </div>
-          <div class="country-flag">🇩🇪</div>
-        </div>
-
-        <div class="country-facts">
-          <div class="country-fact">
-            <small>Head of state</small>
-            <strong>Federal President</strong>
-            <p>Performs primarily representative and constitutional functions.</p>
-          </div>
-          <div class="country-fact">
-            <small>Head of government</small>
-            <strong>Federal Chancellor</strong>
-            <p>Leads the federal government.</p>
-          </div>
-          <div class="country-fact">
-            <small>Federal legislature</small>
-            <strong>Bundestag and Bundesrat</strong>
-            <p>The Bundestag is elected nationally; the Bundesrat represents the federal states.</p>
-          </div>
-          <div class="country-fact">
-            <small>Political structure</small>
-            <strong>Federal system</strong>
-            <p>Sixteen federal states, known as Länder, have their own institutions.</p>
-          </div>
-        </div>
-
-        <p class="country-description">
-          Germany is a parliamentary democracy. The Bundestag elects
-          the Chancellor, while the Bundesrat represents the sixteen
-          Länder in federal legislation. The system combines national
-          government with strong federal-state participation.
-        </p>
-
-        <div class="country-links">
-          <h4>Explore official sources</h4>
-          <div class="country-links-list">
-            <a href="https://www.bundestag.de/" target="_blank" rel="noopener">Bundestag ↗</a>
-            <a href="https://www.bundesrat.de/" target="_blank" rel="noopener">Bundesrat ↗</a>
-            <a href="https://www.bundesregierung.de/" target="_blank" rel="noopener">Federal Government ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="country-profile" id="spain">
-        <div class="country-profile-header">
-          <div>
-            <h3>Spain</h3>
-            <div class="country-type">Parliamentary constitutional monarchy</div>
-          </div>
-          <div class="country-flag">🇪🇸</div>
-        </div>
-
-        <div class="country-facts">
-          <div class="country-fact">
-            <small>Head of state</small>
-            <strong>The King</strong>
-            <p>Performs constitutional and representative functions.</p>
-          </div>
-          <div class="country-fact">
-            <small>Head of government</small>
-            <strong>President of the Government</strong>
-            <p>Commonly referred to as the Prime Minister, leads the government.</p>
-          </div>
-          <div class="country-fact">
-            <small>Parliament</small>
-            <strong>Cortes Generales</strong>
-            <p>Comprises the Congress of Deputies and the Senate.</p>
-          </div>
-          <div class="country-fact">
-            <small>Political structure</small>
-            <strong>Decentralised state</strong>
-            <p>Seventeen autonomous communities have devolved powers.</p>
-          </div>
-        </div>
-
-        <p class="country-description">
-          Spain is a parliamentary monarchy. The government is led
-          by the President of the Government and is accountable to
-          the Congress of Deputies. The country also has autonomous
-          communities with their own institutions and responsibilities.
-        </p>
-
-        <div class="country-links">
-          <h4>Explore official sources</h4>
-          <div class="country-links-list">
-            <a href="https://www.congreso.es/" target="_blank" rel="noopener">Congress of Deputies ↗</a>
-            <a href="https://www.senado.es/" target="_blank" rel="noopener">Senate ↗</a>
-            <a href="https://www.lamoncloa.gob.es/" target="_blank" rel="noopener">Government ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="country-profile" id="italy">
-        <div class="country-profile-header">
-          <div>
-            <h3>Italy</h3>
-            <div class="country-type">Parliamentary republic</div>
-          </div>
-          <div class="country-flag">🇮🇹</div>
-        </div>
-
-        <div class="country-facts">
-          <div class="country-fact">
-            <small>Head of state</small>
-            <strong>President of the Republic</strong>
-            <p>Has constitutional and representative responsibilities.</p>
-          </div>
-          <div class="country-fact">
-            <small>Head of government</small>
-            <strong>President of the Council of Ministers</strong>
-            <p>Commonly called the Prime Minister, leads the government.</p>
-          </div>
-          <div class="country-fact">
-            <small>Parliament</small>
-            <strong>Chamber of Deputies and Senate</strong>
-            <p>Both chambers have broadly equal legislative powers.</p>
-          </div>
-          <div class="country-fact">
-            <small>Political structure</small>
-            <strong>Regionalised unitary state</strong>
-            <p>Regions exercise powers under the Constitution.</p>
-          </div>
-        </div>
-
-        <p class="country-description">
-          Italy is a parliamentary republic. The government must
-          maintain the confidence of both chambers of Parliament.
-          The President of the Republic is the head of state,
-          while the Prime Minister leads the government.
-        </p>
-
-        <div class="country-links">
-          <h4>Explore official sources</h4>
-          <div class="country-links-list">
-            <a href="https://www.camera.it/" target="_blank" rel="noopener">Chamber of Deputies ↗</a>
-            <a href="https://www.senato.it/" target="_blank" rel="noopener">Senate ↗</a>
-            <a href="https://www.governo.it/" target="_blank" rel="noopener">Government ↗</a>
-          </div>
-        </div>
-      </article>
-
-      <article class="country-profile" id="ireland">
-        <div class="country-profile-header">
-          <div>
-            <h3>Ireland</h3>
-            <div class="country-type">Parliamentary republic</div>
-          </div>
-          <div class="country-flag">🇮🇪</div>
-        </div>
-
-        <div class="country-facts">
-          <div class="country-fact">
-            <small>Head of state</small>
-            <strong>President of Ireland</strong>
-            <p>Performs constitutional and representative functions.</p>
-          </div>
-          <div class="country-fact">
-            <small>Head of government</small>
-            <strong>Taoiseach</strong>
-            <p>Leads the government and directs its work.</p>
-          </div>
-          <div class="country-fact">
-            <small>Parliament</small>
-            <strong>Oireachtas</strong>
-            <p>Consists of the President, Dáil Éireann and Seanad Éireann.</p>
-          </div>
-          <div class="country-fact">
-            <small>Political structure</small>
-            <strong>Unitary state</strong>
-            <p>National government and legislature exercise central state powers.</p>
-          </div>
-        </div>
-
-        <p class="country-description">
-          Ireland is a parliamentary republic. The Taoiseach leads
-          the government and is nominated through the Dáil. The
-          Oireachtas is the national parliament, with two houses:
-          Dáil Éireann and Seanad Éireann.
-        </p>
-
-        <div class="country-links">
-          <h4>Explore official sources</h4>
-          <div class="country-links-list">
-            <a href="https://www.oireachtas.ie/" target="_blank" rel="noopener">Parliament ↗</a>
-            <a href="https://www.gov.ie/" target="_blank" rel="noopener">Government ↗</a>
-            <a href="https://president.ie/" target="_blank" rel="noopener">Presidency ↗</a>
-          </div>
-        </div>
-      </article>
-
-    </div>
-
-    <p class="country-note">
-      Educational overview. Political structures are explained in
-      simplified terms; consult the official institutional websites
-      for constitutional details and current information.
-    </p>
-
+    <article class="source-card">
+      <span class="source-category">International · Media literacy</span>
+      <h3>UNESCO</h3>
+      <p>Explore resources about media and information literacy, digital citizenship and evaluating information.</p>
+      <a href="https://www.unesco.org/en/media-information-literacy" target="_blank" rel="noopener noreferrer">Explore UNESCO →</a>
+    </article>
   </div>
 </section>
 
-
-  <div class="announcement">
-
-    A new generation deserves to understand politics.
-
-  </div>
-
-  <header>
-
-    <a href="#" class="logo">POLITICS<span>.</span>CO</a>
-
-    <nav class="desktop-nav" id="mainNav">
-
-      <a href="#about">ABOUT</a>
-
-      <a href="#explore">EXPLORE</a>
-
-      <a href="#mission">OUR MISSION</a>
-
-      <a href="#sources">SOURCES</a>
-
+<footer class="site-footer">
+  <div class="footer-top">
+    <div>
+      <div class="footer-brand">Politics<span>.co</span></div>
+      <p class="footer-tagline">Don't just scroll. Understand.</p>
+    </div>
+    <nav class="footer-links" aria-label="Footer navigation">
+      <a href="#countries">Countries</a>
+      <a href="#explained">Politics explained</a>
+      <a href="#quiz">Quiz</a>
+      <a href="#factcheck">Fact check</a>
+      <a href="#sources">Sources</a>
     </nav>
-
-    <div class="header-actions">
-
-      <button class="search-button" id="searchButton" aria-label="Open search">
-
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
-
-          <circle cx="11" cy="11" r="7"></circle>
-
-          <path d="m20 20-4-4"></path>
-
-        </svg>
-
-        <span>SEARCH</span>
-
-      </button>
-
-      <button class="menu-button" id="menuButton" aria-label="Open menu">
-
-        ☰
-
-      </button>
-
-    </div>
-
-  </header>
-
-  <div class="search-panel" id="searchPanel">
-
-    <input id="searchInput" type="search" placeholder="Search Politics.co...">
-
   </div>
-
-  <main>
-
-    <section class="hero" id="about">
-
-      <div>
-
-        <div class="eyebrow">Politics, made understandable</div>
-
-        <h1>
-
-          Don't just<br>
-
-          scroll.<br>
-
-          <em>Understand.</em>
-
-        </h1>
-
-        <p class="hero-description">
-
-          Politics shapes the world you live in. Understand the decisions,
-
-          systems and ideas behind it — without the noise, confusion or
-
-          endless scrolling.
-
-        </p>
-
-        <div class="hero-buttons">
-
-          <a href="#explore" class="primary-button">
-
-            EXPLORE POLITICS <span>→</span>
-
-          </a>
-
-          <a href="#mission" class="text-button">
-
-            WHY WE EXIST
-
-          </a>
-
-        </div>
-
-      </div>
-
-      <div class="hero-art" aria-label="Politics.co visual identity">
-
-        <div class="art-label top">An informed generation</div>
-
-        <span class="star one">✳</span>
-
-        <span class="star two">✳</span>
-
-        <div class="art-word">P.</div>
-
-        <div class="art-label bottom">Your world. Your future.</div>
-
-      </div>
-
-    </section>
-
-    <div class="ticker">
-
-      <span>Understand</span> •
-
-      Question •
-
-      <span>Investigate</span> •
-
-      Think critically •
-
-      <span>Stay informed</span>
-
-    </div>
-
-    <section class="section" id="explore">
-
-      <div class="section-heading">
-
-        <div>
-
-          <div class="eyebrow">Your starting point</div>
-
-          <h2>Politics has<br>more than one side.</h2>
-
-        </div>
-
-        <p>
-
-          From understanding your government to questioning what appears
-
-          on your feed, discover politics in a way that makes sense.
-
-        </p>
-
-      </div>
-
-      <div class="feature-grid">
-
-        <article class="feature-card">
-
-          <div>
-
-            <div class="feature-number">01 / UNDERSTAND</div>
-
-            <div class="feature-icon">⌂</div>
-
-            <h3>Know your country.</h3>
-
-            <p>
-
-              Discover how governments work, who makes decisions and
-
-              how political institutions shape everyday life.
-
-            </p>
-
-          </div>
-
-          <div class="coming">Country guides · Coming soon</div>
-
-        </article>
-
-        <article class="feature-card">
-
-          <div>
-
-            <div class="feature-number">02 / LEARN</div>
-
-            <div class="feature-icon">✳</div>
-
-            <h3>Make sense of politics.</h3>
-
-            <p>
-
-              Explore ideologies, political systems, elections and
-
-              the ideas that influence our world.
-
-            </p>
-
-          </div>
-
-          <div class="coming">Politics explained · Coming soon</div>
-
-        </article>
-
-        <article class="feature-card">
-
-          <div>
-
-            <div class="feature-number">03 / TEST YOURSELF</div>
-
-            <div class="feature-icon">?</div>
-
-            <h3>Put your knowledge to the test.</h3>
-
-            <p>
-
-              Challenge yourself with interactive quizzes and discover
-
-              what you know — and what you still need to learn.
-
-            </p>
-
-          </div>
-
-          <div class="coming">Interactive quizzes · Coming soon</div>
-
-        </article>
-
-        <article class="feature-card">
-
-          <div>
-
-            <div class="feature-number">04 / QUESTION</div>
-
-            <div class="feature-icon">◎</div>
-
-            <h3>Look beyond the headline.</h3>
-
-            <p>
-
-              Examine political claims, understand the evidence and
-
-              learn to distinguish facts from misleading information.
-
-            </p>
-
-          </div>
-
-          <div class="coming">Fact check · Coming soon</div>
-
-        </article>
-
-        <article class="feature-card">
-
-          <div>
-
-            <div class="feature-number">05 / THINK CRITICALLY</div>
-
-            <div class="feature-icon">↗</div>
-
-            <h3>Think before you share.</h3>
-
-            <p>
-
-              Learn how context, edited clips and misleading posts
-
-              can change the way a story is understood.
-
-            </p>
-
-          </div>
-
-          <div class="coming">Media literacy · Coming soon</div>
-
-        </article>
-
-        <article class="feature-card">
-
-          <div>
-
-            <div class="feature-number">06 / STAY INFORMED</div>
-
-            <div class="feature-icon">▤</div>
-
-            <h3>Understand what's happening.</h3>
-
-            <p>
-
-              Follow important political developments through
-
-              accessible summaries and links to credible sources.
-
-            </p>
-
-          </div>
-
-          <div class="coming">Daily brief · Coming soon</div>
-
-        </article>
-
-      </div>
-
-    </section>
-
-    <section class="mission" id="mission">
-
-      <div class="mission-inner">
-
-        <div class="eyebrow">Why Politics.co?</div>
-
-        <h2>
-
-          An informed generation<br>
-
-          is a <em>stronger generation.</em>
-
-        </h2>
-
-        <p>
-
-          We believe understanding politics should not require a
-
-          university degree, endless research or hours spent scrolling.
-
-          Everyone deserves the tools to question, learn and make up
-
-          their own mind.
-
-        </p>
-
-        <div class="principles">
-
-          <div class="principle">
-
-            <h3>Knowledge, not persuasion.</h3>
-
-            <p>
-
-              We explain political ideas and institutions without
-
-              telling you what to think or which party to support.
-
-            </p>
-
-          </div>
-
-          <div class="principle">
-
-            <h3>Evidence over assumptions.</h3>
-
-            <p>
-
-              We value reliable information, transparent sources
-
-              and checking claims before accepting them.
-
-            </p>
-
-          </div>
-
-          <div class="principle">
-
-            <h3>Your opinion matters.</h3>
-
-            <p>
-
-              Our purpose is to help you develop your own informed
-
-              understanding of the world around you.
-
-            </p>
-
-          </div>
-
-        </div>
-
-      </div>
-
-    </section>
-
-    <section class="closing" id="sources">
-
-      <div>
-
-        <div class="eyebrow">Stay curious</div>
-
-        <h2>
-
-          Don't settle for<br>
-
-          <span>what your feed tells you.</span>
-
-        </h2>
-
-      </div>
-
-      <a href="#explore" class="primary-button">
-
-        START EXPLORING <span>→</span>
-
-      </a>
-
-    </section>
-
-  </main>
-
-  <footer>
-
-    <div class="footer-inner">
-
-      <div>
-
-        <div class="footer-logo">POLITICS<span>.</span>CO</div>
-
-        <div class="footer-tagline">Don't just scroll. Understand.</div>
-
-      </div>
-
-      <div class="footer-links">
-
-        <a href="#about">About</a>
-
-        <a href="#explore">Explore</a>
-
-        <a href="#mission">Our mission</a>
-
-        <a href="#sources">Sources</a>
-
-      </div>
-
-    </div>
-
-    <div class="footer-bottom">
-
-      © 2026 POLITICS.CO. Built for a more informed generation.
-
-    </div>
-
-  </footer>
-
-  <script>
-  
-// STAGE 2 — INTERACTIVE COUNTRY SELECTOR
-
-const countryButtons = document.querySelectorAll(".country-option");
-const countryProfiles = document.querySelectorAll(".country-profile");
-
-countryButtons.forEach(button => {
-  button.addEventListener("click", () => {
-    const selectedCountry = button.dataset.country;
-
-    countryButtons.forEach(item => {
-      item.classList.remove("active");
-    });
-
-    countryProfiles.forEach(profile => {
-      profile.classList.remove("active");
-    });
-
-    button.classList.add("active");
-
-    const selectedProfile = document.getElementById(selectedCountry);
-
-    if (selectedProfile) {
-      selectedProfile.classList.add("active");
-    }
-  });
-});
-
-
-    const menuButton = document.getElementById("menuButton");
-
-    const mainNav = document.getElementById("mainNav");
-
-    const searchButton = document.getElementById("searchButton");
-
-    const searchPanel = document.getElementById("searchPanel");
-
-    const searchInput = document.getElementById("searchInput");
-
-    menuButton.addEventListener("click", () => {
-
-      mainNav.classList.toggle("open");
-
-      menuButton.textContent =
-
-        mainNav.classList.contains("open") ? "×" : "☰";
-
-    });
-
-    document.querySelectorAll(".desktop-nav a").forEach(link => {
-
-      link.addEventListener("click", () => {
-
-        mainNav.classList.remove("open");
-
-        menuButton.textContent = "☰";
-
-      });
-
-    });
-
-    searchButton.addEventListener("click", () => {
-
-      searchPanel.classList.toggle("active");
-
-      if (searchPanel.classList.contains("active")) {
-
-        searchInput.focus();
-
-      }
-
-    });
-
-    searchInput.addEventListener("keydown", event => {
-
-      if (event.key === "Enter" && searchInput.value.trim()) {
-
-        alert("Search will be connected to the Politics.co learning library in a later stage.");
-
-      }
-
-    });
-
-  </script>
-
-</body>
-
-</html>
+  <div class="footer-bottom">
+    <span>Politics.co · An informed generation is a stronger generation.</span>
+    <span>Learn. Question. Understand.</span>
+  </div>
+</footer>
+
+<!-- END SECTION 5 -->
+
+</main>
