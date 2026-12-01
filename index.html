@@ -6,241 +6,1691 @@
 
 <head>
 
-<meta charset="UTF-8">
+  <meta charset="UTF-8">
 
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Politics.co — Don't just scroll. Understand.</title>
+  <meta name="theme-color" content="#f6f4ee">
 
-<style>
+  <meta name="description" content="Politics.co — Don't just scroll. Understand. Political education for a new generation.">
 
-*{box-sizing:border-box}
+  <title>POLITICS.CO — Don't just scroll. Understand.</title>
 
-body{margin:0;font-family:Arial,sans-serif;background:#f7f8fc;color:#17213a}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
 
-header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:white}
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 
-.logo{font-size:25px;font-weight:800;color:#3159d9}
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Playfair+Display:wght@500;600;700;800&display=swap" rel="stylesheet">
 
-nav a{margin-left:18px;text-decoration:none;color:#26324b;font-size:14px}
+  <style>
 
-.hero{padding:75px 8%;background:#17264b;color:white}
+    :root {
 
-.hero span{color:#8eafff;font-weight:bold}
+      --cream: #f6f4ee;
 
-.hero h1{font-size:clamp(38px,7vw,65px);max-width:700px;margin:15px 0}
+      --white: #fffefa;
 
-.hero p{font-size:18px;line-height:1.6;max-width:550px;color:#dce4ff}
+      --blue: #2449d8;
 
-.button{display:inline-block;background:#6387ff;color:white;padding:14px 22px;border-radius:9px;text-decoration:none;font-weight:bold;margin-top:12px}
+      --blue-dark: #1938b5;
 
-section{padding:55px 8%}
+      --ink: #17191f;
 
-h2{font-size:30px;margin-bottom:10px}
+      --muted: #777a83;
 
-.intro{color:#64708a;line-height:1.6}
+      --line: #deddd6;
 
-.search{width:100%;padding:15px;border:1px solid #d5dbea;border-radius:9px;font-size:16px;margin:20px 0}
+      --soft-blue: #e8edff;
 
-.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+      --serif: "Playfair Display", Georgia, serif;
 
-.country{background:white;border:1px solid #e1e6f0;padding:20px;border-radius:12px;text-align:left;cursor:pointer;font-size:16px;font-weight:bold;color:#26324b}
+      --sans: "DM Sans", Arial, sans-serif;
 
-.country:hover{border-color:#6387ff;background:#f0f3ff}
+    }
 
-.panel{background:white;padding:25px;border-radius:14px;border:1px solid #e1e6f0;margin-top:20px;line-height:1.7}
+    * {
 
-.panel a{color:#3159d9}
+      box-sizing: border-box;
 
-.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:25px}
+      margin: 0;
 
-.card{background:white;padding:23px;border-radius:13px;border:1px solid #e1e6f0;line-height:1.6}
+      padding: 0;
 
-.card h3{margin-top:0}
+    }
 
-.number{color:#3159d9;font-weight:bold}
+    html {
 
-.dark{background:#17264b;color:white}
+      scroll-behavior: smooth;
 
-.dark .intro{color:#dce4ff}
+    }
 
-.dark .card{color:#17213a}
+    body {
 
-footer{padding:30px 8%;background:#101a35;color:#dce4ff;font-size:14px}
+      background: var(--cream);
 
-</style>
+      color: var(--ink);
+
+      font-family: var(--sans);
+
+      -webkit-font-smoothing: antialiased;
+
+    }
+
+    a {
+
+      color: inherit;
+
+      text-decoration: none;
+
+    }
+
+    button, input {
+
+      font: inherit;
+
+    }
+
+    button {
+
+      cursor: pointer;
+
+    }
+
+    .announcement {
+
+      background: var(--blue);
+
+      color: white;
+
+      text-align: center;
+
+      padding: 10px 16px;
+
+      font-size: 11px;
+
+      font-weight: 700;
+
+      letter-spacing: 1.5px;
+
+      text-transform: uppercase;
+
+    }
+
+    header {
+
+      max-width: 1440px;
+
+      margin: auto;
+
+      padding: 24px 6%;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      border-bottom: 1px solid var(--line);
+
+      position: relative;
+
+      z-index: 10;
+
+    }
+
+    .logo {
+
+      font-size: 25px;
+
+      font-weight: 800;
+
+      letter-spacing: -1.7px;
+
+    }
+
+    .logo span {
+
+      color: var(--blue);
+
+    }
+
+    .desktop-nav {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 30px;
+
+    }
+
+    .desktop-nav a {
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+      transition: color .2s;
+
+    }
+
+    .desktop-nav a:hover {
+
+      color: var(--blue);
+
+    }
+
+    .header-actions {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 16px;
+
+    }
+
+    .search-button {
+
+      border: 0;
+
+      background: transparent;
+
+      color: var(--ink);
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 7px;
+
+      font-size: 12px;
+
+      font-weight: 700;
+
+    }
+
+    .search-button svg {
+
+      width: 17px;
+
+      height: 17px;
+
+    }
+
+    .menu-button {
+
+      display: none;
+
+      border: 0;
+
+      background: transparent;
+
+      font-size: 25px;
+
+      color: var(--ink);
+
+    }
+
+    .search-panel {
+
+      display: none;
+
+      max-width: 1440px;
+
+      margin: auto;
+
+      padding: 16px 6%;
+
+      border-bottom: 1px solid var(--line);
+
+    }
+
+    .search-panel.active {
+
+      display: block;
+
+    }
+
+    .search-panel input {
+
+      width: 100%;
+
+      padding: 15px 17px;
+
+      border: 1px solid var(--line);
+
+      background: var(--white);
+
+      outline: none;
+
+      font-size: 14px;
+
+    }
+
+    .hero {
+
+      max-width: 1440px;
+
+      margin: auto;
+
+      padding: 88px 6% 75px;
+
+      display: grid;
+
+      grid-template-columns: 1.05fr .95fr;
+
+      gap: 55px;
+
+      align-items: center;
+
+    }
+
+    .eyebrow {
+
+      display: flex;
+
+      align-items: center;
+
+      gap: 10px;
+
+      color: var(--blue);
+
+      font-size: 11px;
+
+      font-weight: 800;
+
+      letter-spacing: 2px;
+
+      text-transform: uppercase;
+
+      margin-bottom: 25px;
+
+    }
+
+    .eyebrow::before {
+
+      content: "";
+
+      width: 27px;
+
+      height: 2px;
+
+      background: var(--blue);
+
+    }
+
+    h1 {
+
+      font-family: var(--serif);
+
+      font-size: clamp(54px, 7.3vw, 100px);
+
+      line-height: .99;
+
+      letter-spacing: -4px;
+
+      font-weight: 600;
+
+      max-width: 700px;
+
+    }
+
+    h1 em {
+
+      color: var(--blue);
+
+      font-weight: 500;
+
+    }
+
+    .hero-description {
+
+      color: #555963;
+
+      font-size: 16px;
+
+      line-height: 1.8;
+
+      max-width: 440px;
+
+      margin-top: 27px;
+
+    }
+
+    .hero-buttons {
+
+      display: flex;
+
+      flex-wrap: wrap;
+
+      align-items: center;
+
+      gap: 13px;
+
+      margin-top: 32px;
+
+    }
+
+    .primary-button {
+
+      display: inline-flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      gap: 12px;
+
+      background: var(--blue);
+
+      color: white;
+
+      padding: 16px 23px;
+
+      font-size: 12px;
+
+      font-weight: 800;
+
+      transition: background .2s, transform .2s;
+
+    }
+
+    .primary-button:hover {
+
+      background: var(--blue-dark);
+
+      transform: translateY(-2px);
+
+    }
+
+    .text-button {
+
+      padding: 15px 10px;
+
+      font-size: 12px;
+
+      font-weight: 800;
+
+      border-bottom: 1px solid var(--ink);
+
+    }
+
+    .hero-art {
+
+      min-height: 450px;
+
+      background: var(--blue);
+
+      position: relative;
+
+      overflow: hidden;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: center;
+
+      color: white;
+
+    }
+
+    .hero-art::before {
+
+      content: "";
+
+      position: absolute;
+
+      width: 380px;
+
+      height: 380px;
+
+      border: 1px solid rgba(255,255,255,.25);
+
+      border-radius: 50%;
+
+      left: 50%;
+
+      top: 50%;
+
+      transform: translate(-50%, -50%);
+
+    }
+
+    .hero-art::after {
+
+      content: "";
+
+      position: absolute;
+
+      width: 275px;
+
+      height: 275px;
+
+      border: 1px solid rgba(255,255,255,.3);
+
+      border-radius: 50%;
+
+      left: 50%;
+
+      top: 50%;
+
+      transform: translate(-50%, -50%);
+
+    }
+
+    .art-word {
+
+      font-family: var(--serif);
+
+      font-size: clamp(100px, 15vw, 190px);
+
+      line-height: 1;
+
+      font-weight: 700;
+
+      letter-spacing: -12px;
+
+      position: relative;
+
+      z-index: 1;
+
+    }
+
+    .art-label {
+
+      position: absolute;
+
+      z-index: 2;
+
+      background: var(--cream);
+
+      color: var(--ink);
+
+      padding: 12px 15px;
+
+      font-size: 10px;
+
+      font-weight: 800;
+
+      letter-spacing: 1.4px;
+
+      text-transform: uppercase;
+
+    }
+
+    .art-label.top {
+
+      top: 30px;
+
+      left: 30px;
+
+    }
+
+    .art-label.bottom {
+
+      bottom: 30px;
+
+      right: 30px;
+
+    }
+
+    .hero-art .star {
+
+      position: absolute;
+
+      font-size: 30px;
+
+      color: #dce4ff;
+
+    }
+
+    .star.one {
+
+      top: 22%;
+
+      right: 20%;
+
+    }
+
+    .star.two {
+
+      bottom: 20%;
+
+      left: 18%;
+
+      font-size: 19px;
+
+    }
+
+    .ticker {
+
+      background: var(--ink);
+
+      color: white;
+
+      padding: 17px 6%;
+
+      display: flex;
+
+      justify-content: center;
+
+      align-items: center;
+
+      gap: 25px;
+
+      flex-wrap: wrap;
+
+      font-size: 10px;
+
+      font-weight: 800;
+
+      letter-spacing: 1.7px;
+
+      text-transform: uppercase;
+
+    }
+
+    .ticker span {
+
+      color: #aab9ff;
+
+    }
+
+    .section {
+
+      max-width: 1440px;
+
+      margin: auto;
+
+      padding: 90px 6%;
+
+    }
+
+    .section-heading {
+
+      display: flex;
+
+      justify-content: space-between;
+
+      align-items: end;
+
+      gap: 20px;
+
+      margin-bottom: 38px;
+
+    }
+
+    .section-heading h2 {
+
+      font-family: var(--serif);
+
+      font-size: clamp(36px, 5vw, 57px);
+
+      line-height: 1.08;
+
+      letter-spacing: -1.5px;
+
+      font-weight: 600;
+
+    }
+
+    .section-heading p {
+
+      max-width: 330px;
+
+      color: var(--muted);
+
+      font-size: 13px;
+
+      line-height: 1.7;
+
+    }
+
+    .feature-grid {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 17px;
+
+    }
+
+    .feature-card {
+
+      background: var(--white);
+
+      border: 1px solid var(--line);
+
+      padding: 30px;
+
+      min-height: 265px;
+
+      display: flex;
+
+      flex-direction: column;
+
+      justify-content: space-between;
+
+      transition: transform .2s, border-color .2s;
+
+    }
+
+    .feature-card:hover {
+
+      transform: translateY(-4px);
+
+      border-color: var(--blue);
+
+    }
+
+    .feature-number {
+
+      color: var(--blue);
+
+      font-size: 11px;
+
+      font-weight: 800;
+
+      letter-spacing: 1px;
+
+    }
+
+    .feature-icon {
+
+      font-size: 30px;
+
+      margin: 18px 0;
+
+    }
+
+    .feature-card h3 {
+
+      font-family: var(--serif);
+
+      font-size: 26px;
+
+      font-weight: 600;
+
+      margin-bottom: 10px;
+
+    }
+
+    .feature-card p {
+
+      color: var(--muted);
+
+      font-size: 13px;
+
+      line-height: 1.7;
+
+    }
+
+    .feature-card .coming {
+
+      color: var(--blue);
+
+      font-size: 10px;
+
+      font-weight: 800;
+
+      letter-spacing: 1.4px;
+
+      text-transform: uppercase;
+
+      margin-top: 23px;
+
+    }
+
+    .mission {
+
+      background: var(--soft-blue);
+
+      padding: 85px 6%;
+
+    }
+
+    .mission-inner {
+
+      max-width: 1000px;
+
+      margin: auto;
+
+      text-align: center;
+
+    }
+
+    .mission .eyebrow {
+
+      justify-content: center;
+
+    }
+
+    .mission h2 {
+
+      font-family: var(--serif);
+
+      font-size: clamp(37px, 6vw, 68px);
+
+      line-height: 1.13;
+
+      font-weight: 600;
+
+      letter-spacing: -2px;
+
+    }
+
+    .mission h2 em {
+
+      color: var(--blue);
+
+    }
+
+    .mission p {
+
+      max-width: 600px;
+
+      margin: 24px auto 0;
+
+      color: #555963;
+
+      font-size: 15px;
+
+      line-height: 1.8;
+
+    }
+
+    .principles {
+
+      display: grid;
+
+      grid-template-columns: repeat(3, 1fr);
+
+      gap: 30px;
+
+      margin-top: 60px;
+
+      text-align: left;
+
+    }
+
+    .principle {
+
+      border-top: 1px solid rgba(36,73,216,.3);
+
+      padding-top: 18px;
+
+    }
+
+    .principle h3 {
+
+      font-size: 14px;
+
+      margin-bottom: 9px;
+
+    }
+
+    .principle p {
+
+      font-size: 12px;
+
+      margin: 0;
+
+      line-height: 1.7;
+
+    }
+
+    .closing {
+
+      max-width: 1440px;
+
+      margin: auto;
+
+      padding: 90px 6%;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 30px;
+
+    }
+
+    .closing h2 {
+
+      font-family: var(--serif);
+
+      font-size: clamp(38px, 5vw, 58px);
+
+      line-height: 1.1;
+
+      max-width: 600px;
+
+      font-weight: 600;
+
+    }
+
+    .closing h2 span {
+
+      color: var(--blue);
+
+    }
+
+    footer {
+
+      background: var(--ink);
+
+      color: white;
+
+      padding: 45px 6%;
+
+    }
+
+    .footer-inner {
+
+      max-width: 1440px;
+
+      margin: auto;
+
+      display: flex;
+
+      align-items: center;
+
+      justify-content: space-between;
+
+      gap: 25px;
+
+      flex-wrap: wrap;
+
+    }
+
+    .footer-logo {
+
+      font-size: 22px;
+
+      font-weight: 800;
+
+      letter-spacing: -1px;
+
+    }
+
+    .footer-logo span {
+
+      color: #91a5ff;
+
+    }
+
+    .footer-tagline {
+
+      color: #b7b9c1;
+
+      font-size: 11px;
+
+      margin-top: 8px;
+
+    }
+
+    .footer-links {
+
+      display: flex;
+
+      gap: 22px;
+
+      flex-wrap: wrap;
+
+    }
+
+    .footer-links a {
+
+      color: #d3d4d9;
+
+      font-size: 11px;
+
+    }
+
+    .footer-bottom {
+
+      max-width: 1440px;
+
+      margin: 35px auto 0;
+
+      padding-top: 20px;
+
+      border-top: 1px solid #393b43;
+
+      color: #9c9ea7;
+
+      font-size: 10px;
+
+    }
+
+    @media (max-width: 850px) {
+
+      .desktop-nav {
+
+        gap: 15px;
+
+      }
+
+      .desktop-nav a {
+
+        font-size: 11px;
+
+      }
+
+      .hero {
+
+        gap: 30px;
+
+      }
+
+      .hero-art {
+
+        min-height: 360px;
+
+      }
+
+      .feature-card {
+
+        padding: 22px;
+
+      }
+
+    }
+
+    @media (max-width: 650px) {
+
+      header {
+
+        padding: 19px 6%;
+
+      }
+
+      .logo {
+
+        font-size: 23px;
+
+      }
+
+      .desktop-nav {
+
+        display: none;
+
+        position: absolute;
+
+        top: 100%;
+
+        left: 0;
+
+        right: 0;
+
+        background: var(--cream);
+
+        padding: 22px 6%;
+
+        border-bottom: 1px solid var(--line);
+
+        flex-direction: column;
+
+        align-items: flex-start;
+
+        gap: 22px;
+
+      }
+
+      .desktop-nav.open {
+
+        display: flex;
+
+      }
+
+      .menu-button {
+
+        display: block;
+
+      }
+
+      .search-button span {
+
+        display: none;
+
+      }
+
+      .hero {
+
+        grid-template-columns: 1fr;
+
+        padding-top: 62px;
+
+        gap: 42px;
+
+      }
+
+      h1 {
+
+        font-size: clamp(57px, 15vw, 82px);
+
+        letter-spacing: -3px;
+
+      }
+
+      .hero-description {
+
+        font-size: 14px;
+
+      }
+
+      .hero-art {
+
+        min-height: 310px;
+
+      }
+
+      .hero-art::before {
+
+        width: 290px;
+
+        height: 290px;
+
+      }
+
+      .hero-art::after {
+
+        width: 210px;
+
+        height: 210px;
+
+      }
+
+      .art-word {
+
+        font-size: 130px;
+
+      }
+
+      .ticker {
+
+        gap: 12px;
+
+        font-size: 9px;
+
+      }
+
+      .section {
+
+        padding: 68px 6%;
+
+      }
+
+      .section-heading {
+
+        display: block;
+
+      }
+
+      .section-heading p {
+
+        margin-top: 15px;
+
+      }
+
+      .feature-grid {
+
+        grid-template-columns: 1fr;
+
+      }
+
+      .feature-card {
+
+        min-height: 230px;
+
+      }
+
+      .mission {
+
+        padding: 70px 6%;
+
+      }
+
+      .principles {
+
+        grid-template-columns: 1fr;
+
+        gap: 25px;
+
+        margin-top: 42px;
+
+      }
+
+      .closing {
+
+        padding: 70px 6%;
+
+        display: block;
+
+      }
+
+      .closing .primary-button {
+
+        margin-top: 25px;
+
+      }
+
+      .footer-inner {
+
+        align-items: flex-start;
+
+        flex-direction: column;
+
+      }
+
+    }
+
+  </style>
 
 </head>
 
 <body>
 
-<header>
+  <div class="announcement">
 
-<div class="logo">Politics.co</div>
+    A new generation deserves to understand politics.
 
-<nav>
+  </div>
 
-<a href="#countries">Countries</a>
+  <header>
 
-<a href="#learn">Learn</a>
+    <a href="#" class="logo">POLITICS<span>.</span>CO</a>
 
-<a href="#think">Think critically</a>
+    <nav class="desktop-nav" id="mainNav">
 
-</nav>
+      <a href="#about">ABOUT</a>
 
-</header>
+      <a href="#explore">EXPLORE</a>
 
-<div class="hero">
+      <a href="#mission">OUR MISSION</a>
 
-<span>POLITICS, MADE UNDERSTANDABLE.</span>
+      <a href="#sources">SOURCES</a>
 
-<h1>Don't just scroll. Understand.</h1>
+    </nav>
 
-<p>Your country. Your politics. Your future.
+    <div class="header-actions">
 
-Understand what's happening in the world, learn how decisions are made and think critically about what you see online.</p>
+      <button class="search-button" id="searchButton" aria-label="Open search">
 
-<a class="button" href="#countries">Explore your country →</a>
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
 
-</div>
+          <circle cx="11" cy="11" r="7"></circle>
 
-<section id="countries">
+          <path d="m20 20-4-4"></path>
 
-<h2>Choose your country.</h2>
+        </svg>
 
-<p class="intro">Start with the politics, institutions and decisions that shape your country.</p>
+        <span>SEARCH</span>
 
-<input class="search" id="search" placeholder="Search for a country..." oninput="filterCountries()">
+      </button>
 
-<div class="grid" id="countryGrid">
+      <button class="menu-button" id="menuButton" aria-label="Open menu">
 
-<button class="country" onclick="showCountry('Portugal')">🇵🇹 Portugal</button>
+        ☰
 
-<button class="country" onclick="showCountry('United Kingdom')">🇬🇧 United Kingdom</button>
+      </button>
 
-<button class="country" onclick="showCountry('United States')">🇺🇸 United States</button>
+    </div>
 
-<button class="country" onclick="showCountry('France')">🇫🇷 France</button>
+  </header>
 
-<button class="country" onclick="showCountry('Germany')">🇩🇪 Germany</button>
+  <div class="search-panel" id="searchPanel">
 
-<button class="country" onclick="showCountry('Spain')">🇪🇸 Spain</button>
+    <input id="searchInput" type="search" placeholder="Search Politics.co...">
 
-<button class="country" onclick="showCountry('Ireland')">🇮🇪 Ireland</button>
+  </div>
 
-<button class="country" onclick="showCountry('Italy')">🇮🇹 Italy</button>
+  <main>
 
-</div>
+    <section class="hero" id="about">
 
-<div class="panel" id="countryInfo">
+      <div>
 
-<strong>Your country's politics, in one place.</strong>
+        <div class="eyebrow">Politics, made understandable</div>
 
-<p>Select a country above to explore its political system and official institutions.</p>
+        <h1>
 
-</div>
+          Don't just<br>
 
-</section>
+          scroll.<br>
 
-<section id="learn" class="dark">
+          <em>Understand.</em>
 
-<h2>Politics 101.</h2>
+        </h1>
 
-<p class="intro">Politics shouldn't require a dictionary. Start with the basics.</p>
+        <p class="hero-description">
 
-<div class="cards">
+          Politics shapes the world you live in. Understand the decisions,
 
-<div class="card"><span class="number">01 — DEMOCRACY</span><h3>What is democracy?</h3><p>A system in which citizens have a say in how they are governed, usually through elections and representation.</p></div>
+          systems and ideas behind it — without the noise, confusion or
 
-<div class="card"><span class="number">02 — GOVERNMENT</span><h3>Who runs a country?</h3><p>Learn the difference between a head of state, head of government, parliament and cabinet.</p></div>
+          endless scrolling.
 
-<div class="card"><span class="number">03 — IDEOLOGIES</span><h3>What do political ideas mean?</h3><p>Explore liberalism, conservatism, socialism, environmentalism and other political traditions.</p></div>
+        </p>
 
-<div class="card"><span class="number">04 — ELECTIONS</span><h3>How do elections work?</h3><p>Understand voting systems, political parties, coalitions and how governments are formed.</p></div>
+        <div class="hero-buttons">
 
-</div>
+          <a href="#explore" class="primary-button">
 
-</section>
+            EXPLORE POLITICS <span>→</span>
 
-<section id="think">
+          </a>
 
-<h2>Think before you share.</h2>
+          <a href="#mission" class="text-button">
 
-<p class="intro">A viral political video is not automatically a reliable source. Before sharing a claim, take a moment to check it.</p>
+            WHY WE EXIST
 
-<div class="cards">
+          </a>
 
-<div class="card"><span class="number">01</span><h3>Check the source</h3><p>Who originally published this? Is it a recognised news organisation or an anonymous account?</p></div>
+        </div>
 
-<div class="card"><span class="number">02</span><h3>Look for the context</h3><p>Could the video be edited? Is it old footage being presented as new?</p></div>
+      </div>
 
-<div class="card"><span class="number">03</span><h3>Find the evidence</h3><p>Can you find the original speech, document, statistics or official statement?</p></div>
+      <div class="hero-art" aria-label="Politics.co visual identity">
 
-<div class="card"><span class="number">04</span><h3>Separate fact from opinion</h3><p>A person's interpretation of an event is not necessarily an established fact.</p></div>
+        <div class="art-label top">An informed generation</div>
 
-<div class="card"><span class="number">05</span><h3>Compare sources</h3><p>Check how other credible outlets report the same event. Look beyond one headline.</p></div>
+        <span class="star one">✳</span>
 
-</div>
+        <span class="star two">✳</span>
 
-</section>
+        <div class="art-word">P.</div>
 
-<footer>
+        <div class="art-label bottom">Your world. Your future.</div>
 
-<strong>Politics.co</strong>
+      </div>
 
-<p>An informed generation is a stronger generation.</p>
+    </section>
 
-<p>Independent thinking. Reliable information. Political understanding.</p>
+    <div class="ticker">
 
-<p>Politics.co is an educational project. It does not endorse political parties or candidates.</p>
+      <span>Understand</span> •
 
-</footer>
+      Question •
 
-<script>
+      <span>Investigate</span> •
 
-const countries = {
+      Think critically •
 
-"Portugal": ["🇵🇹","A semi-presidential republic. The President is the head of state, while the Prime Minister leads the government.","https://www.parlamento.pt/"],
+      <span>Stay informed</span>
 
-"United Kingdom": ["🇬🇧","A parliamentary democracy and constitutional monarchy. The monarch is head of state and the Prime Minister leads the government.","https://www.parliament.uk/"],
+    </div>
 
-"United States": ["🇺🇸","A federal presidential republic. The President is both head of state and head of government.","https://www.congress.gov/"],
+    <section class="section" id="explore">
 
-"France": ["🇫🇷","A semi-presidential republic, with a President and a Prime Minister.","https://www.assemblee-nationale.fr/"],
+      <div class="section-heading">
 
-"Germany": ["🇩🇪","A federal parliamentary republic. The Chancellor leads the federal government.","https://www.bundestag.de/en"],
+        <div>
 
-"Spain": ["🇪🇸","A parliamentary constitutional monarchy. The monarch is head of state and the Prime Minister leads the government.","https://www.congreso.es/"],
+          <div class="eyebrow">Your starting point</div>
 
-"Ireland": ["🇮🇪","A parliamentary republic. The President is head of state and the Taoiseach leads the government.","https://www.oireachtas.ie/"],
+          <h2>Politics has<br>more than one side.</h2>
 
-"Italy": ["🇮🇹","A parliamentary republic. The President is head of state and the Prime Minister leads the government.","https://www.camera.it/"]
+        </div>
 
-};
+        <p>
 
-function showCountry(name){
+          From understanding your government to questioning what appears
 
-const c=countries[name];
+          on your feed, discover politics in a way that makes sense.
 
-document.getElementById("countryInfo").innerHTML =
+        </p>
 
-"<h3>"+c[0]+" "+name+"</h3><p>"+c[1]+"</p><p><strong>Explore an official institution:</strong><br><a href='"+c[2]+"' target='_blank' rel='noopener'>Visit the official website →</a></p>";
+      </div>
 
-}
+      <div class="feature-grid">
 
-function filterCountries(){
+        <article class="feature-card">
 
-const q=document.getElementById("search").value.toLowerCase();
+          <div>
 
-document.querySelectorAll(".country").forEach(button=>{
+            <div class="feature-number">01 / UNDERSTAND</div>
 
-button.style.display=button.textContent.toLowerCase().includes(q)?"block":"none";
+            <div class="feature-icon">⌂</div>
 
-});
+            <h3>Know your country.</h3>
 
-}
+            <p>
 
-</script>
+              Discover how governments work, who makes decisions and
+
+              how political institutions shape everyday life.
+
+            </p>
+
+          </div>
+
+          <div class="coming">Country guides · Coming soon</div>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div>
+
+            <div class="feature-number">02 / LEARN</div>
+
+            <div class="feature-icon">✳</div>
+
+            <h3>Make sense of politics.</h3>
+
+            <p>
+
+              Explore ideologies, political systems, elections and
+
+              the ideas that influence our world.
+
+            </p>
+
+          </div>
+
+          <div class="coming">Politics explained · Coming soon</div>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div>
+
+            <div class="feature-number">03 / TEST YOURSELF</div>
+
+            <div class="feature-icon">?</div>
+
+            <h3>Put your knowledge to the test.</h3>
+
+            <p>
+
+              Challenge yourself with interactive quizzes and discover
+
+              what you know — and what you still need to learn.
+
+            </p>
+
+          </div>
+
+          <div class="coming">Interactive quizzes · Coming soon</div>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div>
+
+            <div class="feature-number">04 / QUESTION</div>
+
+            <div class="feature-icon">◎</div>
+
+            <h3>Look beyond the headline.</h3>
+
+            <p>
+
+              Examine political claims, understand the evidence and
+
+              learn to distinguish facts from misleading information.
+
+            </p>
+
+          </div>
+
+          <div class="coming">Fact check · Coming soon</div>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div>
+
+            <div class="feature-number">05 / THINK CRITICALLY</div>
+
+            <div class="feature-icon">↗</div>
+
+            <h3>Think before you share.</h3>
+
+            <p>
+
+              Learn how context, edited clips and misleading posts
+
+              can change the way a story is understood.
+
+            </p>
+
+          </div>
+
+          <div class="coming">Media literacy · Coming soon</div>
+
+        </article>
+
+        <article class="feature-card">
+
+          <div>
+
+            <div class="feature-number">06 / STAY INFORMED</div>
+
+            <div class="feature-icon">▤</div>
+
+            <h3>Understand what's happening.</h3>
+
+            <p>
+
+              Follow important political developments through
+
+              accessible summaries and links to credible sources.
+
+            </p>
+
+          </div>
+
+          <div class="coming">Daily brief · Coming soon</div>
+
+        </article>
+
+      </div>
+
+    </section>
+
+    <section class="mission" id="mission">
+
+      <div class="mission-inner">
+
+        <div class="eyebrow">Why Politics.co?</div>
+
+        <h2>
+
+          An informed generation<br>
+
+          is a <em>stronger generation.</em>
+
+        </h2>
+
+        <p>
+
+          We believe understanding politics should not require a
+
+          university degree, endless research or hours spent scrolling.
+
+          Everyone deserves the tools to question, learn and make up
+
+          their own mind.
+
+        </p>
+
+        <div class="principles">
+
+          <div class="principle">
+
+            <h3>Knowledge, not persuasion.</h3>
+
+            <p>
+
+              We explain political ideas and institutions without
+
+              telling you what to think or which party to support.
+
+            </p>
+
+          </div>
+
+          <div class="principle">
+
+            <h3>Evidence over assumptions.</h3>
+
+            <p>
+
+              We value reliable information, transparent sources
+
+              and checking claims before accepting them.
+
+            </p>
+
+          </div>
+
+          <div class="principle">
+
+            <h3>Your opinion matters.</h3>
+
+            <p>
+
+              Our purpose is to help you develop your own informed
+
+              understanding of the world around you.
+
+            </p>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+    <section class="closing" id="sources">
+
+      <div>
+
+        <div class="eyebrow">Stay curious</div>
+
+        <h2>
+
+          Don't settle for<br>
+
+          <span>what your feed tells you.</span>
+
+        </h2>
+
+      </div>
+
+      <a href="#explore" class="primary-button">
+
+        START EXPLORING <span>→</span>
+
+      </a>
+
+    </section>
+
+  </main>
+
+  <footer>
+
+    <div class="footer-inner">
+
+      <div>
+
+        <div class="footer-logo">POLITICS<span>.</span>CO</div>
+
+        <div class="footer-tagline">Don't just scroll. Understand.</div>
+
+      </div>
+
+      <div class="footer-links">
+
+        <a href="#about">About</a>
+
+        <a href="#explore">Explore</a>
+
+        <a href="#mission">Our mission</a>
+
+        <a href="#sources">Sources</a>
+
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+
+      © 2026 POLITICS.CO. Built for a more informed generation.
+
+    </div>
+
+  </footer>
+
+  <script>
+
+    const menuButton = document.getElementById("menuButton");
+
+    const mainNav = document.getElementById("mainNav");
+
+    const searchButton = document.getElementById("searchButton");
+
+    const searchPanel = document.getElementById("searchPanel");
+
+    const searchInput = document.getElementById("searchInput");
+
+    menuButton.addEventListener("click", () => {
+
+      mainNav.classList.toggle("open");
+
+      menuButton.textContent =
+
+        mainNav.classList.contains("open") ? "×" : "☰";
+
+    });
+
+    document.querySelectorAll(".desktop-nav a").forEach(link => {
+
+      link.addEventListener("click", () => {
+
+        mainNav.classList.remove("open");
+
+        menuButton.textContent = "☰";
+
+      });
+
+    });
+
+    searchButton.addEventListener("click", () => {
+
+      searchPanel.classList.toggle("active");
+
+      if (searchPanel.classList.contains("active")) {
+
+        searchInput.focus();
+
+      }
+
+    });
+
+    searchInput.addEventListener("keydown", event => {
+
+      if (event.key === "Enter" && searchInput.value.trim()) {
+
+        alert("Search will be connected to the Politics.co learning library in a later stage.");
+
+      }
+
+    });
+
+  </script>
 
 </body>
 
