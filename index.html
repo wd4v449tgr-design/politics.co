@@ -1,0 +1,247 @@
+
+
+<!DOCTYPE html>
+
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Politics.co — Don't just scroll. Understand.</title>
+
+<style>
+
+*{box-sizing:border-box}
+
+body{margin:0;font-family:Arial,sans-serif;background:#f7f8fc;color:#17213a}
+
+header{padding:20px 7%;display:flex;justify-content:space-between;align-items:center;background:white}
+
+.logo{font-size:25px;font-weight:800;color:#3159d9}
+
+nav a{margin-left:18px;text-decoration:none;color:#26324b;font-size:14px}
+
+.hero{padding:75px 8%;background:#17264b;color:white}
+
+.hero span{color:#8eafff;font-weight:bold}
+
+.hero h1{font-size:clamp(38px,7vw,65px);max-width:700px;margin:15px 0}
+
+.hero p{font-size:18px;line-height:1.6;max-width:550px;color:#dce4ff}
+
+.button{display:inline-block;background:#6387ff;color:white;padding:14px 22px;border-radius:9px;text-decoration:none;font-weight:bold;margin-top:12px}
+
+section{padding:55px 8%}
+
+h2{font-size:30px;margin-bottom:10px}
+
+.intro{color:#64708a;line-height:1.6}
+
+.search{width:100%;padding:15px;border:1px solid #d5dbea;border-radius:9px;font-size:16px;margin:20px 0}
+
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:13px}
+
+.country{background:white;border:1px solid #e1e6f0;padding:20px;border-radius:12px;text-align:left;cursor:pointer;font-size:16px;font-weight:bold;color:#26324b}
+
+.country:hover{border-color:#6387ff;background:#f0f3ff}
+
+.panel{background:white;padding:25px;border-radius:14px;border:1px solid #e1e6f0;margin-top:20px;line-height:1.7}
+
+.panel a{color:#3159d9}
+
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin-top:25px}
+
+.card{background:white;padding:23px;border-radius:13px;border:1px solid #e1e6f0;line-height:1.6}
+
+.card h3{margin-top:0}
+
+.number{color:#3159d9;font-weight:bold}
+
+.dark{background:#17264b;color:white}
+
+.dark .intro{color:#dce4ff}
+
+.dark .card{color:#17213a}
+
+footer{padding:30px 8%;background:#101a35;color:#dce4ff;font-size:14px}
+
+</style>
+
+</head>
+
+<body>
+
+<header>
+
+<div class="logo">Politics.co</div>
+
+<nav>
+
+<a href="#countries">Countries</a>
+
+<a href="#learn">Learn</a>
+
+<a href="#think">Think critically</a>
+
+</nav>
+
+</header>
+
+<div class="hero">
+
+<span>POLITICS, MADE UNDERSTANDABLE.</span>
+
+<h1>Don't just scroll. Understand.</h1>
+
+<p>Your country. Your politics. Your future.
+
+Understand what's happening in the world, learn how decisions are made and think critically about what you see online.</p>
+
+<a class="button" href="#countries">Explore your country →</a>
+
+</div>
+
+<section id="countries">
+
+<h2>Choose your country.</h2>
+
+<p class="intro">Start with the politics, institutions and decisions that shape your country.</p>
+
+<input class="search" id="search" placeholder="Search for a country..." oninput="filterCountries()">
+
+<div class="grid" id="countryGrid">
+
+<button class="country" onclick="showCountry('Portugal')">🇵🇹 Portugal</button>
+
+<button class="country" onclick="showCountry('United Kingdom')">🇬🇧 United Kingdom</button>
+
+<button class="country" onclick="showCountry('United States')">🇺🇸 United States</button>
+
+<button class="country" onclick="showCountry('France')">🇫🇷 France</button>
+
+<button class="country" onclick="showCountry('Germany')">🇩🇪 Germany</button>
+
+<button class="country" onclick="showCountry('Spain')">🇪🇸 Spain</button>
+
+<button class="country" onclick="showCountry('Ireland')">🇮🇪 Ireland</button>
+
+<button class="country" onclick="showCountry('Italy')">🇮🇹 Italy</button>
+
+</div>
+
+<div class="panel" id="countryInfo">
+
+<strong>Your country's politics, in one place.</strong>
+
+<p>Select a country above to explore its political system and official institutions.</p>
+
+</div>
+
+</section>
+
+<section id="learn" class="dark">
+
+<h2>Politics 101.</h2>
+
+<p class="intro">Politics shouldn't require a dictionary. Start with the basics.</p>
+
+<div class="cards">
+
+<div class="card"><span class="number">01 — DEMOCRACY</span><h3>What is democracy?</h3><p>A system in which citizens have a say in how they are governed, usually through elections and representation.</p></div>
+
+<div class="card"><span class="number">02 — GOVERNMENT</span><h3>Who runs a country?</h3><p>Learn the difference between a head of state, head of government, parliament and cabinet.</p></div>
+
+<div class="card"><span class="number">03 — IDEOLOGIES</span><h3>What do political ideas mean?</h3><p>Explore liberalism, conservatism, socialism, environmentalism and other political traditions.</p></div>
+
+<div class="card"><span class="number">04 — ELECTIONS</span><h3>How do elections work?</h3><p>Understand voting systems, political parties, coalitions and how governments are formed.</p></div>
+
+</div>
+
+</section>
+
+<section id="think">
+
+<h2>Think before you share.</h2>
+
+<p class="intro">A viral political video is not automatically a reliable source. Before sharing a claim, take a moment to check it.</p>
+
+<div class="cards">
+
+<div class="card"><span class="number">01</span><h3>Check the source</h3><p>Who originally published this? Is it a recognised news organisation or an anonymous account?</p></div>
+
+<div class="card"><span class="number">02</span><h3>Look for the context</h3><p>Could the video be edited? Is it old footage being presented as new?</p></div>
+
+<div class="card"><span class="number">03</span><h3>Find the evidence</h3><p>Can you find the original speech, document, statistics or official statement?</p></div>
+
+<div class="card"><span class="number">04</span><h3>Separate fact from opinion</h3><p>A person's interpretation of an event is not necessarily an established fact.</p></div>
+
+<div class="card"><span class="number">05</span><h3>Compare sources</h3><p>Check how other credible outlets report the same event. Look beyond one headline.</p></div>
+
+</div>
+
+</section>
+
+<footer>
+
+<strong>Politics.co</strong>
+
+<p>An informed generation is a stronger generation.</p>
+
+<p>Independent thinking. Reliable information. Political understanding.</p>
+
+<p>Politics.co is an educational project. It does not endorse political parties or candidates.</p>
+
+</footer>
+
+<script>
+
+const countries = {
+
+"Portugal": ["🇵🇹","A semi-presidential republic. The President is the head of state, while the Prime Minister leads the government.","https://www.parlamento.pt/"],
+
+"United Kingdom": ["🇬🇧","A parliamentary democracy and constitutional monarchy. The monarch is head of state and the Prime Minister leads the government.","https://www.parliament.uk/"],
+
+"United States": ["🇺🇸","A federal presidential republic. The President is both head of state and head of government.","https://www.congress.gov/"],
+
+"France": ["🇫🇷","A semi-presidential republic, with a President and a Prime Minister.","https://www.assemblee-nationale.fr/"],
+
+"Germany": ["🇩🇪","A federal parliamentary republic. The Chancellor leads the federal government.","https://www.bundestag.de/en"],
+
+"Spain": ["🇪🇸","A parliamentary constitutional monarchy. The monarch is head of state and the Prime Minister leads the government.","https://www.congreso.es/"],
+
+"Ireland": ["🇮🇪","A parliamentary republic. The President is head of state and the Taoiseach leads the government.","https://www.oireachtas.ie/"],
+
+"Italy": ["🇮🇹","A parliamentary republic. The President is head of state and the Prime Minister leads the government.","https://www.camera.it/"]
+
+};
+
+function showCountry(name){
+
+const c=countries[name];
+
+document.getElementById("countryInfo").innerHTML =
+
+"<h3>"+c[0]+" "+name+"</h3><p>"+c[1]+"</p><p><strong>Explore an official institution:</strong><br><a href='"+c[2]+"' target='_blank' rel='noopener'>Visit the official website →</a></p>";
+
+}
+
+function filterCountries(){
+
+const q=document.getElementById("search").value.toLowerCase();
+
+document.querySelectorAll(".country").forEach(button=>{
+
+button.style.display=button.textContent.toLowerCase().includes(q)?"block":"none";
+
+});
+
+}
+
+</script>
+
+</body>
+
+</html>
